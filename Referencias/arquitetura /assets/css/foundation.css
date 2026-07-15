@@ -1,0 +1,21 @@
+/* =========================================================
+FOUNDATION — tokens, resets, shared typography
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Playfair+Display:ital@1&display=swap');
+:root {
+--hc-bg: #f7f3ee;
+--hc-surface: rgba(252,250,247,0.72);
+--hc-surface-strong: rgba(252,250,247,0.88);
+--hc-text: #2f312d;
+--hc-text-soft: #7e8078;
+--hc-line: #d8d1c7;
+--hc-accent: #8fa08c;
+--hc-accent-dark: #6f7f6d;
+--hc-shadow: 0 24px 60px rgba(32,28,23,0.1);
+--hc-shadow-soft: 0 12px 28px rgba(32,28,23,0.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--hc-bg);color:var(--hc-text);font-family:'Urbanist',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+a{text-decoration:none;}
+.hero-font-serif{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;letter-spacing:-0.02em;}

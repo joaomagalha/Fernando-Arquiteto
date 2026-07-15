@@ -1,0 +1,32 @@
+/* =========================================================
+ANIMATIONS — keyframes and animation utilities (all sections)
+========================================================= */
+@keyframes heroFadeUp {
+0%{opacity:0;transform:translateY(28px);filter:blur(6px);}
+100%{opacity:1;transform:translateY(0);filter:blur(0);}
+}
+@keyframes heroFloatSoft {
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+.hero-fade-up{opacity:0;animation:heroFadeUp 0.85s cubic-bezier(0.16,1,0.3,1) forwards;}
+.hero-float-soft{animation:heroFloatSoft 7s ease-in-out infinite;}
+/* Scroll-reveal base — applied by IntersectionObserver JS */
+.service-catalog-reveal,
+.standard-care-reveal,
+.process-reveal,
+.lifestyle-reveal,
+.testimonials-reveal,
+.final-conversion-reveal {
+opacity:0;
+animation:heroFadeUp 0.8s ease-out forwards;
+animation-play-state:paused;
+}
+.service-catalog-reveal.is-visible,
+.standard-care-reveal.is-visible,
+.process-reveal.is-visible,
+.lifestyle-reveal.is-visible,
+.testimonials-reveal.is-visible,
+.final-conversion-reveal.is-visible {
+animation-play-state:running;
+}

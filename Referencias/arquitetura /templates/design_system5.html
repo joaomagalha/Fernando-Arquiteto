@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Design System V5 — Aura &amp; Nexus</title>
+    <meta name="description" content="Design System V5: Uma combinação criativa de estética orgânica, precisão arquitetônica e micro-animações interativas." />
+
+    <!-- Google Fonts: Urbanist, Playfair Display, Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS + Iconify from local assets -->
+    <script src="../assets/js/resource_3fa48481346f.es"></script>
+    <script src="../assets/js/iconify-icon_e19829e7f0e8.js"></script>
+
+    <!-- Fontes locais backups do projeto -->
+    <link href="../assets/css/css2_66f3f89ececa.css" rel="stylesheet" />
+    <link href="../assets/css/css2_bd407d5ceb4b.css" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Urbanist', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        flex: ['Google Sans Flex', 'sans-serif']
+                    },
+                    colors: {
+                        brandBg: '#EAEAE5',
+                        brandInk: '#1C1C1C',
+                        brandMuted: '#6B6B66',
+                        brandBorder: '#D4D4CE',
+                        sage: '#ead29a',
+                        sageDark: '#b8903c',
+                        warmBeige: '#8c7b66',
+                        warmBeigeLight: '#ece9e4'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ================================================
+           DESIGN TOKENS (CSS VARIABLES)
+        ================================================ */
+        :root {
+            /* Palette monocromática base */
+            --color-bg:          #EAEAE5;
+            --color-bg-alt:      #F4F4F0;
+            --color-surface:     #FFFFFF;
+            --color-border:      #D4D4CE;
+            --color-border-soft: rgba(28, 28, 28, 0.08);
+            --color-ink:         #1C1C1C;
+            --color-ink-muted:   #6B6B66;
+            --color-ink-faint:   #9B9B96;
+            --color-deep:        #0D0D0D;
+
+            /* Cores adicionadas de Liora e Nexus */
+            --color-sage:        #ead29a;
+            --color-sage-dark:   #b8903c;
+            --color-warm-beige:  #8c7b66;
+            --color-nexus-bg:    #ece9e4;
+            --color-nexus-text:  #3b3631;
+
+            /* Easing de animações */
+            --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-soft:    cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Escala tipográfica */
+            --text-xs:    0.75rem;
+            --text-sm:    0.875rem;
+            --text-base:  1rem;
+            --text-lg:    1.125rem;
+            --text-xl:    1.25rem;
+            --text-2xl:   1.5rem;
+            --text-3xl:   1.875rem;
+            --text-4xl:   2.25rem;
+            --text-5xl:   3rem;
+            --text-6xl:   3.75rem;
+            --text-7xl:   4.5rem;
+            --text-8xl:   6rem;
+            --text-display: clamp(4rem, 9vw, 7.5rem);
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Urbanist', 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-ink);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        body::-webkit-scrollbar { width: 5px; }
+        body::-webkit-scrollbar-track { background: var(--color-bg); }
+        body::-webkit-scrollbar-thumb { background: var(--color-warm-beige); border-radius: 2px; }
+
+        /* site wrapper grid layout */
+        .site-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            border-left: 1px solid var(--color-border);
+            border-right: 1px solid var(--color-border);
+            position: relative;
+            background: var(--color-bg);
+        }
+
+        /* Guias arquitetônicas de fundo */
+        .grid-guides {
+            position: absolute; inset: 0;
+            pointer-events: none;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            z-index: 0;
+            height: 100%; width: 100%;
+        }
+        .grid-guides > * {
+            border-right: 1px solid rgba(28,28,28,0.03);
+            height: 100%;
+        }
+
+        /* ================================================
+           ANIMATIONS & TRANSITIONS
+        ================================================ */
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-gradient-bg {
+            background: linear-gradient(135deg, #eaeae5 0%, #f4f4f0 35%, #e2ded5 70%, #eaeae5 100%);
+            background-size: 300% 300%;
+            animation: gradientFlow 16s ease infinite;
+        }
+        .animated-gradient-bg-dark {
+            background: linear-gradient(135deg, #0d0d0d 0%, #1c1c1c 35%, #232320 70%, #0d0d0d 100%);
+            background-size: 300% 300%;
+            animation: gradientFlow 16s ease infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(2rem);
+            transition: opacity 1s var(--ease-out), transform 1s var(--ease-out), filter 1s var(--ease-out);
+            filter: blur(5px);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+
+        @keyframes marqueeScroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .marquee-content {
+            display: flex;
+            animation: marqueeScroll 25s linear infinite;
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50%       { transform: translateY(-12px); }
+        }
+        .hero-float-soft { animation: floatY 6s ease-in-out infinite; }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(143,160,140,0.2); }
+            50%       { box-shadow: 0 0 30px 10px rgba(143,160,140,0.4); }
+        }
+        .live-pulse {
+            animation: pulseGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes borderRotate { to { transform: rotate(360deg); } }
+        @keyframes spinSlow { to { transform: rotate(360deg); } }
+        .spin-slow { animation: spinSlow 12s linear infinite; }
+
+        @keyframes scanLine {
+            0%   { top: -10%; }
+            100% { top: 110%; }
+        }
+        .scan-line {
+            position: absolute; left: 0; right: 0; height: 3px;
+            background: linear-gradient(to right, transparent, var(--color-sage), transparent);
+            animation: scanLine 7s linear infinite;
+        }
+
+        /* ================================================
+           UI ELEMENTS
+        ================================================ */
+        /* Shimmer Beam Button */
+        .btn-beam {
+            position: relative; display: inline-flex;
+            align-items: center; justify-content: center;
+            overflow: hidden; border-radius: 9999px; padding: 1.5px;
+            cursor: pointer;
+        }
+        .btn-beam-border {
+            position: absolute; inset: -1000%;
+            animation: borderRotate 3s linear infinite;
+            background: conic-gradient(from 0deg, transparent 0 300deg, var(--color-sage) 340deg, var(--color-warm-beige) 360deg);
+        }
+        .btn-beam-inner {
+            position: relative; display: flex;
+            align-items: center; gap: 0.5rem;
+            border-radius: 9999px; background: #ffffff;
+            padding: 0.75rem 2rem;
+            font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--color-ink); overflow: hidden; z-index: 10;
+            transition: color 0.3s;
+        }
+        .btn-beam:hover .btn-beam-inner {
+            color: var(--color-sage-dark);
+        }
+        .btn-beam-shimmer {
+            position: absolute; inset: 0;
+            background: linear-gradient(to right, transparent, rgba(143,160,140,0.15), transparent);
+            transform: skewX(-15deg) translateX(-100%);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .btn-beam:hover .btn-beam-shimmer {
+            opacity: 1;
+            transform: skewX(-15deg) translateX(200%);
+            transition: transform 1.5s ease-out;
+        }
+
+        /* Botões padrão */
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            background: var(--color-ink); color: #ffffff;
+            border: none; border-radius: 8px;
+            font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s var(--ease-soft);
+        }
+        .btn-primary:hover {
+            background: var(--color-sage-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(111,127,109,0.25);
+        }
+
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.75rem 1.75rem; background: transparent;
+            color: var(--color-ink);
+            border: 1.5px solid var(--color-ink); border-radius: 8px;
+            font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s var(--ease-soft);
+        }
+        .btn-outline:hover {
+            background: var(--color-ink); color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 0.375rem;
+            padding: 0.5rem 0; background: transparent;
+            color: var(--color-ink-muted);
+            border: none; border-bottom: 1.5px solid var(--color-border);
+            font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-ghost:hover {
+            color: var(--color-sage-dark);
+            border-color: var(--color-sage);
+        }
+
+        /* Inputs */
+        .input-base {
+            width: 100%; padding: 0.875rem 1rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border); border-radius: 8px;
+            font-size: 0.875rem; color: var(--color-ink);
+            transition: all 0.3s;
+            outline: none;
+        }
+        .input-base:focus {
+            border-color: var(--color-sage);
+            box-shadow: 0 0 0 3px rgba(143,160,140,0.2);
+        }
+        .input-error { border-color: #E53E3E; }
+        .input-error:focus { box-shadow: 0 0 0 3px rgba(229,62,62,0.15); }
+        .input-success { border-color: #38A169; }
+        .input-success:focus { box-shadow: 0 0 0 3px rgba(56,161,105,0.15); }
+
+        /* Badges */
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            padding: 0.3rem 0.85rem; border-radius: 9999px;
+            font-size: 0.7rem; font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .badge-default { background: var(--color-ink); color: #ffffff; }
+        .badge-sage    { background: var(--color-sage); color: #ffffff; }
+        .badge-outline { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
+        .badge-glass   {
+            border: 1px solid rgba(28,28,28,0.15);
+            color: var(--color-ink-muted);
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Cards */
+        .card-base {
+            border: 1px solid var(--color-border);
+            background: var(--color-bg-alt);
+            transition: all 0.3s var(--ease-soft);
+        }
+        .card-base:hover {
+            background: var(--color-surface);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        /* Liora Clip Path Card */
+        .liora-card {
+            position: relative;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+            transition: all 0.3s var(--ease-soft);
+        }
+        .liora-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hc-shadow);
+        }
+
+        /* Flashlight Radial Glowing Card */
+        .flashlight-card { position: relative; overflow: hidden; }
+        .flashlight-card::before {
+            content: ""; position: absolute; inset: 0;
+            background: radial-gradient(
+                400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(143, 160, 140, 0.12), transparent 40%
+            );
+            opacity: 0; transition: opacity 0.4s;
+            pointer-events: none; z-index: 2;
+        }
+        .flashlight-card:hover::before { opacity: 1; }
+
+        /* Tooltips */
+        .tooltip-wrapper { position: relative; display: inline-flex; }
+        .tooltip-box {
+            position: absolute; bottom: calc(100% + 8px);
+            left: 50%; transform: translateX(-50%) translateY(4px) scale(0.95);
+            background: var(--color-ink); color: #ffffff;
+            padding: 0.4rem 0.8rem; border-radius: 6px;
+            font-size: 0.75rem; white-space: nowrap;
+            opacity: 0; pointer-events: none;
+            transition: all 0.25s var(--ease-elastic);
+            z-index: 50;
+        }
+        .tooltip-box::after {
+            content: ''; position: absolute; top: 100%;
+            left: 50%; transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: var(--color-ink);
+        }
+        .tooltip-wrapper:hover .tooltip-box {
+            opacity: 1; transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(13,13,13,0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: all; }
+        .modal-panel {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 2.25rem; max-width: 500px; width: 90%;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s var(--ease-elastic);
+        }
+        .modal-overlay.open .modal-panel { transform: scale(1) translateY(0); }
+
+        /* Fonts custom utility classes */
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }
+
+        /* Typography display wrapper */
+        .typo-row {
+            display: grid;
+            grid-template-columns: 160px 1fr 140px;
+            align-items: baseline;
+            border-bottom: 1px solid var(--color-border);
+            padding: 1.75rem 2rem;
+            gap: 1.5rem;
+        }
+
+        /* Swatches card styling */
+        .color-card {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 170px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .color-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen animated-gradient-bg select-none">
+
+    <!-- BARRA DE NAVEGAÇÃO SUPERIOR (STICKY NAV) -->
+    <nav class="sticky top-0 z-50 border-b border-brandBorder bg-[#EAEAE5] transition-all duration-300" id="site-nav">
+        <div class="site-wrap">
+            <div class="flex justify-between items-center px-6 py-4 relative">
+                <div class="flex items-center gap-6">
+                    <a href="#hero" class="text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sage transition-colors">Hero</a>
+                    <a href="#typography" class="text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sage transition-colors">Tipografia</a>
+                    <a href="#colors" class="text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sage transition-colors">Cores</a>
+                </div>
+                
+                <a href="#hero" class="absolute left-1/2 transform -translate-x-1/2 flex items-center gap-2 text-brandInk group">
+                    <iconify-icon icon="solar:atom-linear" class="text-xl group-hover:rotate-180 transition-transform duration-1000 text-sage" id="logo-icon"></iconify-icon>
+                    <span class="font-extrabold tracking-tighter text-lg font-flex">AURA &bull; V5</span>
+                </a>
+
+                <div class="flex items-center gap-6">
+                    <a href="#components" class="text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sage transition-colors">Componentes</a>
+                    <a href="#iconography" class="text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sage transition-colors">Ícones</a>
+                    <a href="#animations" class="text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sage transition-colors">Animações</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WRAPPER DO SITE COM BORDAS E GUIAS -->
+    <div class="site-wrap shadow-2xl">
+        <div class="grid-guides" aria-hidden="true">
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+        </div>
+
+        <!-- =========================================================
+             SEÇÃO 1: HERO (PRIMEIRA DOBRA DE DEMONSTRAÇÃO)
+        ========================================================= -->
+        <section id="hero" class="relative z-10 min-h-screen border-b border-brandBorder overflow-hidden flex flex-col justify-between">
+            <div class="scan-line" aria-hidden="true"></div>
+
+            <!-- Glowing Decorative Circles -->
+            <div class="absolute top-10 right-[-10%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-sage/5 to-transparent blur-3xl pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute bottom-10 left-[-5%] w-[400px] h-[400px] rounded-full bg-gradient-to-tr from-warmBeige/5 to-transparent blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+            <div class="flex-1 flex flex-col justify-between p-8 md:p-16 relative z-10">
+                <!-- Top Row Info -->
+                <div class="flex justify-between items-center opacity-0 animate-[heroFadeUp_0.8s_ease-out_0.2s_forwards]">
+                    <span class="font-mono text-xs text-brandMuted tracking-widest uppercase">PROJETO ARQUITETÔNICO // V5.0</span>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-sage rounded-full live-pulse"></span>
+                        <span class="font-mono text-xs text-brandMuted tracking-widest uppercase">Sistema Integrado</span>
+                    </div>
+                </div>
+
+                <!-- Main Layout Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 my-12 items-center">
+                    
+                    <!-- Left: Hero Headline (Solid H1) -->
+                    <div class="lg:col-span-7 flex flex-col gap-6">
+                        <div class="opacity-0 animate-[heroFadeUp_0.8s_ease-out_0.4s_forwards]">
+                            <span class="inline-flex items-center gap-2 border border-brandBorder px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider text-brandInk bg-white/40 backdrop-blur-md">
+                                <iconify-icon icon="solar:magic-stick-3-linear" class="text-sage"></iconify-icon>
+                                NOVA GERAÇÃO DE DESIGN
+                            </span>
+                        </div>
+                        
+                        <h1 class="font-extrabold tracking-tighter leading-[0.9] text-brandInk opacity-0 animate-[heroFadeUp_0.8s_ease-out_0.6s_forwards]" style="font-size: var(--text-display);">
+                            DESIGN<br/>
+                            <span class="text-sage font-serif italic font-normal tracking-normal text-[0.95em]">System</span> V5
+                        </h1>
+
+                        <p class="max-w-lg text-base leading-relaxed text-brandMuted opacity-0 animate-[heroFadeUp_0.8s_ease-out_0.8s_forwards]">
+                            Um laboratório criativo unindo a solidez monocromática clássica ao verde sálvia orgânico e bege quente. Painéis interativos, animações em tempo real e design minimalista de alta precisão.
+                        </p>
+
+                        <!-- CTA Row -->
+                        <div class="flex flex-wrap gap-4 items-center mt-4 opacity-0 animate-[heroFadeUp_0.8s_ease-out_1s_forwards]">
+                            <div class="btn-beam" role="button" onclick="document.getElementById('components').scrollIntoView({behavior:'smooth'})">
+                                <div class="btn-beam-border"></div>
+                                <div class="btn-beam-inner">
+                                    <div class="btn-beam-shimmer"></div>
+                                    Ver Componentes
+                                    <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+                                </div>
+                            </div>
+                            <a href="#typography" class="btn-outline font-semibold">Tipografia</a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Decorative Feature Card -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end opacity-0 animate-[heroFadeUp_0.8s_ease-out_0.9s_forwards]">
+                        <div class="hero-float-soft flashlight-card border border-brandBorder bg-white/60 backdrop-blur-lg p-6 rounded-2xl w-full max-w-sm shadow-xl relative">
+                            <div class="absolute top-4 right-4 text-xs font-mono text-sage font-semibold uppercase tracking-wider">Amostra</div>
+                            <div class="w-12 h-12 rounded-xl bg-sage/10 border border-sage/20 flex items-center justify-center text-sage text-2xl mb-6">
+                                <iconify-icon icon="solar:layers-minimalistic-linear"></iconify-icon>
+                            </div>
+                            <h3 class="text-lg font-bold text-brandInk mb-2">Estrutura Modular</h3>
+                            <p class="text-sm text-brandMuted mb-6">Esta dobra demonstra orbs, scanlines e o flashlight card de mouse com luz guiada em tempo real.</p>
+                            
+                            <!-- Mini Image Showcase -->
+                            <div class="overflow-hidden rounded-lg aspect-video w-full bg-brandBorder mb-4 relative group">
+                                <img src="../assets/images/e4514c63-6bbd-4f90-a84b-21d568_0e16692701f2.jpg" alt="Arquitetura Moderna" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                                <div class="absolute inset-0 bg-brandInk/20 group-hover:bg-transparent transition-colors"></div>
+                            </div>
+
+                            <div class="flex justify-between items-center text-xs font-mono text-brandMuted">
+                                <span>Caminho: assets/img</span>
+                                <span class="text-sage font-semibold">Nexus Arquitetura &bull; Liora</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-3 border-t border-brandBorder pt-8 opacity-0 animate-[heroFadeUp_0.8s_ease-out_1.1s_forwards]">
+                    <div class="p-4 flex flex-col border-r border-brandBorder">
+                        <span class="font-mono text-xs text-brandMuted tracking-wider uppercase mb-1">Cores Definidas</span>
+                        <div class="text-3xl font-extrabold text-brandInk">12 <span class="text-sm text-sage font-normal">Tokens</span></div>
+                    </div>
+                    <div class="p-4 flex flex-col border-r border-brandBorder">
+                        <span class="font-mono text-xs text-brandMuted tracking-wider uppercase mb-1">Componentes UI</span>
+                        <div class="text-3xl font-extrabold text-brandInk">08 <span class="text-sm text-sage font-normal">Funcionais</span></div>
+                    </div>
+                    <div class="p-4 flex flex-col">
+                        <span class="font-mono text-xs text-brandMuted tracking-wider uppercase mb-1">Efeitos Ativos</span>
+                        <div class="text-3xl font-extrabold text-brandInk">05 <span class="text-sm text-sage font-normal">Micro-Anims</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Marquee Strip -->
+        <div class="border-b border-brandBorder bg-white/40 overflow-hidden py-3">
+            <div class="marquee-content whitespace-nowrap text-xs font-mono tracking-widest text-brandMuted uppercase gap-8">
+                <span>• DESIGN SYSTEM V5</span> <span>• FONT SANS: URBANIST</span> <span>• FONT SERIF: PLAYFAIR DISPLAY</span> <span>• GOLD ACCENT (#EAD29A)</span> <span>• WARM BEIGE ACCENT (#8C7B66)</span> <span>• FLASHLIGHT CARD</span> <span>• ROTATING BEAM</span>
+                <span>• DESIGN SYSTEM V5</span> <span>• FONT SANS: URBANIST</span> <span>• FONT SERIF: PLAYFAIR DISPLAY</span> <span>• GOLD ACCENT (#EAD29A)</span> <span>• WARM BEIGE ACCENT (#8C7B66)</span> <span>• FLASHLIGHT CARD</span> <span>• ROTATING BEAM</span>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             SEÇÃO 2: TIPOGRAFIA (FONTES E TIPO SCALE - H1 SÓLIDA)
+        ========================================================= -->
+        <section id="typography" class="relative z-10 border-b border-brandBorder bg-white/30">
+            <div class="px-8 py-10 bg-white/50 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 01</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Tipografia</h2>
+                <span class="absolute right-4 bottom-[-1.5rem] font-extrabold text-7xl text-brandInk/5 select-none pointer-events-none">TYPE</span>
+            </div>
+
+            <!-- FONT FAMILIES DETAILS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-8 border-b border-brandBorder bg-white/80">
+                <div class="flex flex-col gap-2">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Fonte Primária (Sans)</span>
+                    <h3 class="text-xl font-bold text-brandInk">Urbanist / Inter</h3>
+                    <p class="text-xs text-brandMuted">Estética limpa e contemporânea. Utilizada para corpo de texto, labels de formulários e botões estruturais.</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Acento Estilístico (Serif)</span>
+                    <h3 class="text-xl font-serif italic text-sage-dark">Playfair Display</h3>
+                    <p class="text-xs text-brandMuted">Usada como acento decorativo em títulos e citações. Traz requinte orgânico e calmaria visual.</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Monospace &amp; Flex</span>
+                    <h3 class="text-xl font-mono text-brandInk">JetBrains / GS Flex</h3>
+                    <p class="text-xs text-brandMuted font-mono">Usada para elementos de interface como metadados, valores de variáveis e blocos de código.</p>
+                </div>
+            </div>
+
+            <!-- TYPE SCALE CONSOLIDATED (H1 SÓLIDO) -->
+            <div class="flex flex-col bg-white">
+                <!-- H1 Display -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Display H1</span>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-brandInk tracking-tighter leading-[0.95]" id="demo-h1">
+                        Arquitetura &amp; Design
+                    </h1>
+                    <span class="font-mono text-xs text-brandMuted text-right">4.5rem / 800<br>-0.05em / lh:0.95</span>
+                </div>
+
+                <!-- H2 -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H2</span>
+                    <h2 class="text-3xl md:text-4xl font-semibold text-brandInk tracking-tight leading-tight" id="demo-h2">
+                        Residências minimalistas e calmas
+                    </h2>
+                    <span class="font-mono text-xs text-brandMuted text-right">3.0rem / 600<br>-0.03em / lh:1.1</span>
+                </div>
+
+                <!-- H3 -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H3</span>
+                    <h3 class="text-2xl font-semibold text-brandInk tracking-tight leading-snug" id="demo-h3">
+                        Cuidado residencial e estrutura premium
+                    </h3>
+                    <span class="font-mono text-xs text-brandMuted text-right">1.875rem / 600<br>-0.02em / lh:1.2</span>
+                </div>
+
+                <!-- H4 -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H4</span>
+                    <h4 class="text-xl font-semibold text-brandInk tracking-tight" id="demo-h4">
+                        Explore as soluções e ativos integrados
+                    </h4>
+                    <span class="font-mono text-xs text-brandMuted text-right">1.5rem / 600<br>lh:1.3</span>
+                </div>
+
+                <!-- H5 -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H5</span>
+                    <h5 class="text-lg font-bold text-brandInk uppercase tracking-wider" id="demo-h5">
+                        Dúvidas frequentes de clientes
+                    </h5>
+                    <span class="font-mono text-xs text-brandMuted text-right">1.25rem / 700<br>lh:1.4</span>
+                </div>
+
+                <!-- H6 -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H6</span>
+                    <h6 class="text-sm font-semibold text-brandInk tracking-wide uppercase text-sage-dark" id="demo-h6">
+                        Visão Geral do Processo do Estúdio
+                    </h6>
+                    <span class="font-mono text-xs text-brandMuted text-right">1.0rem / 600<br>lh:1.4</span>
+                </div>
+
+                <!-- Body Lg -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Body Large</span>
+                    <p class="text-lg text-brandInk leading-relaxed max-w-2xl" id="demo-body-lg">
+                        Estilo para parágrafos de introdução ou textos de destaque. Garante leitura fluida e confortável para blocos iniciais.
+                    </p>
+                    <span class="font-mono text-xs text-brandMuted text-right">1.125rem / 400<br>lh:1.75</span>
+                </div>
+
+                <!-- Body -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Body</span>
+                    <p class="text-base text-brandMuted leading-relaxed max-w-xl" id="demo-body">
+                        Texto de corpo padrão utilizado na interface para descrições de serviços, depoimentos de clientes e conteúdos informativos gerais.
+                    </p>
+                    <span class="font-mono text-xs text-brandMuted text-right">1.0rem / 400<br>lh:1.65</span>
+                </div>
+
+                <!-- Body Sm -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Body Small</span>
+                    <p class="text-sm text-brandMuted leading-relaxed max-w-lg" id="demo-body-sm">
+                        Texto secundário para legendas de imagens, detalhes de formulários e instruções secundárias de rodapés ou cards de metadados.
+                    </p>
+                    <span class="font-mono text-xs text-brandMuted text-right">0.875rem / 400<br>lh:1.6</span>
+                </div>
+
+                <!-- Monospace & Caption -->
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Caption / Helper</span>
+                    <div class="flex flex-col gap-2">
+                        <span class="font-mono text-xs text-brandMuted tracking-widest uppercase">LABEL MONO - V5 SYSTEM</span>
+                        <span class="text-xs text-brandMuted">Texto auxiliar abaixo de formulários ou notas de rodapé de alta legibilidade.</span>
+                    </div>
+                    <span class="font-mono text-xs text-brandMuted text-right">0.75rem / 0.65rem</span>
+                </div>
+            </div>
+
+            <!-- INTERATIVE TIPOGRAPHY SANDBOX (FORA DA CAIXA) -->
+            <div class="p-8 border-t border-brandBorder bg-brandBg/30 flex flex-col gap-6">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase">Sandbox Tipográfico (Ajuste em tempo real)</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Sliders -->
+                    <div class="lg:col-span-4 flex flex-col gap-4 bg-white p-6 border border-brandBorder rounded-xl shadow-sm">
+                        <div>
+                            <label class="text-xs font-bold text-brandInk flex justify-between">Tamanho da Fonte <span id="val-size" class="font-mono text-sage">32px</span></label>
+                            <input type="range" id="slide-size" min="16" max="96" value="32" class="w-full accent-sage mt-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-brandInk flex justify-between">Peso da Fonte (Weight) <span id="val-weight" class="font-mono text-sage">600</span></label>
+                            <input type="range" id="slide-weight" min="300" max="800" step="100" value="600" class="w-full accent-sage mt-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-brandInk flex justify-between">Altura da Linha (L-Height) <span id="val-height" class="font-mono text-sage">1.2</span></label>
+                            <input type="range" id="slide-height" min="0.8" max="2.0" step="0.05" value="1.2" class="w-full accent-sage mt-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-brandInk flex justify-between">Espaçamento (Spacing) <span id="val-spacing" class="font-mono text-sage">-0.02em</span></label>
+                            <input type="range" id="slide-spacing" min="-0.08" max="0.20" step="0.01" value="-0.02" class="w-full accent-sage mt-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-brandInk">Estilo da Fonte</label>
+                            <select id="select-font" class="w-full border border-brandBorder p-2 rounded mt-2 text-xs focus:outline-none focus:border-sage bg-white">
+                                <option value="Urbanist">Urbanist (Sans-Serif)</option>
+                                <option value="Playfair Display">Playfair Display (Serif)</option>
+                                <option value="JetBrains Mono">JetBrains Mono (Monospace)</option>
+                                <option value="Google Sans Flex">Google Sans Flex</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sandbox Output Box -->
+                    <div class="lg:col-span-8 bg-white border border-brandBorder rounded-xl p-8 min-h-[260px] flex items-center justify-center relative shadow-sm">
+                        <div class="absolute top-3 left-4 font-mono text-[10px] text-brandMuted uppercase">Output Sandbox</div>
+                        <div id="sandbox-output" class="text-brandInk text-center focus:outline-none" style="font-family:'Urbanist'; font-size:32px; font-weight:600; line-height:1.2; letter-spacing:-0.02em;">
+                            Escreva aqui para testar a legibilidade do sistema Aura V5.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO 3: SISTEMA DE CORES (PALETAS INTEGRADAS E INTERATIVAS)
+        ========================================================= -->
+        <section id="colors" class="relative z-10 border-b border-brandBorder bg-white/30">
+            <div class="px-8 py-10 bg-white/50 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 02</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Cores &amp; Superfícies</h2>
+                <span class="absolute right-4 bottom-[-1.5rem] font-extrabold text-7xl text-brandInk/5 select-none pointer-events-none">COLOR</span>
+            </div>
+
+            <!-- INTERACTIVE COLORS GRID -->
+            <div class="p-8">
+                <p class="text-xs text-brandMuted mb-6 font-mono">Dica: Clique em qualquer card de cor para copiar o valor Hexadecimal.</p>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    
+                    <!-- Canvas -->
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#EAEAE5;" onclick="copyColor('#EAEAE5')">
+                        <div class="font-bold text-brandInk text-sm">Canvas Base</div>
+                        <div class="font-mono text-[11px] text-brandMuted mt-1">#EAEAE5<br/>RGB(234, 234, 229)<br/>HSL(60, 7%, 91%)</div>
+                    </div>
+
+                    <!-- Surface -->
+                    <div class="color-card rounded-xl border border-brandBorder reveal bg-white" onclick="copyColor('#FFFFFF')">
+                        <div class="font-bold text-brandInk text-sm">Surface</div>
+                        <div class="font-mono text-[11px] text-brandMuted mt-1">#FFFFFF<br/>RGB(255, 255, 255)<br/>HSL(0, 0%, 100%)</div>
+                    </div>
+
+                    <!-- Ink -->
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#1C1C1C;" onclick="copyColor('#1C1C1C')">
+                        <div class="font-bold text-white text-sm">Ink (Forte)</div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#1C1C1C<br/>RGB(28, 28, 28)<br/>HSL(0, 0%, 11%)</div>
+                    </div>
+
+                    <!-- Muted -->
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#6B6B66;" onclick="copyColor('#6B6B66')">
+                        <div class="font-bold text-white text-sm">Muted</div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#6B6B66<br/>RGB(107, 107, 102)<br/>HSL(60, 2%, 41%)</div>
+                    </div>
+
+                    <!-- Sage Accent (Liora) -->
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#ead29a;" onclick="copyColor('#ead29a')">
+                        <div class="font-bold text-brandInk text-sm">Gold (Liora)</div>
+                        <div class="font-mono text-[11px] text-brandMuted mt-1">#EAD29A<br/>RGB(234, 210, 154)<br/>HSL(42, 63%, 76%)</div>
+                    </div>
+
+                    <!-- Sage Dark -->
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#b8903c;" onclick="copyColor('#b8903c')">
+                        <div class="font-bold text-white text-sm">Gold Dark</div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#B8903C<br/>RGB(184, 144, 60)<br/>HSL(41, 51%, 48%)</div>
+                    </div>
+
+                    <!-- Warm Beige Accent (Nexus) -->
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#8c7b66;" onclick="copyColor('#8c7b66')">
+                        <div class="font-bold text-white text-sm">Beige (Nexus)</div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#8C7B66<br/>RGB(140, 123, 102)<br/>HSL(33, 16%, 47%)</div>
+                    </div>
+
+                    <!-- Deep -->
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#0D0D0D;" onclick="copyColor('#0D0D0D')">
+                        <div class="font-bold text-white text-sm">Deep (Escuro)</div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#0D0D0D<br/>RGB(13, 13, 13)<br/>HSL(0, 0%, 5%)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPACITY BAR CHART -->
+            <div class="p-8 border-t border-brandBorder bg-white/80">
+                <span class="font-mono text-xs text-brandMuted tracking-wider uppercase block mb-4">Escala de Opacidades (Ink #1C1C1C)</span>
+                <div class="grid grid-cols-2 md:grid-cols-7 gap-2">
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-white" style="background:rgba(28,28,28,1.0)">100%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(28,28,28,0.8)">80%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(28,28,28,0.6)">60%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(28,28,28,0.4)">40%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(28,28,28,0.2)">20%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(28,28,28,0.1)">10%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(28,28,28,0.04)">4%</div>
+                </div>
+            </div>
+
+            <!-- GRADIENTS SHOWCASE -->
+            <div class="p-8 border-t border-brandBorder bg-white/50">
+                <span class="font-mono text-xs text-brandMuted tracking-wider uppercase block mb-4">Combinações de Gradientes (Gradients Participation)</span>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="reveal">
+                        <div class="h-20 rounded-xl mb-2" style="background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-warm-beige) 100%);"></div>
+                        <span class="font-mono text-[11px] text-brandMuted block">Ink &rarr; Warm Beige (Gradiente Principal Escuro)</span>
+                    </div>
+                    <div class="reveal delay-100">
+                        <div class="h-20 rounded-xl border border-brandBorder mb-2" style="background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-surface) 100%);"></div>
+                        <span class="font-mono text-[11px] text-brandMuted block">Canvas &rarr; Surface (Gradiente Neutro de Superfície)</span>
+                    </div>
+                    <div class="reveal delay-200">
+                        <div class="h-20 rounded-xl mb-2" style="background: linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%);"></div>
+                        <span class="font-mono text-[11px] text-brandMuted block">Sage &rarr; Sage Dark (Gradiente Orgânico Liora)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO 4: COMPONENTES DE UI (BOTÕES, INPUTS, CARDS E MODAL)
+        ========================================================= -->
+        <section id="components" class="relative z-10 border-b border-brandBorder bg-white/30">
+            <div class="px-8 py-10 bg-white/50 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 03</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Componentes Interativos</h2>
+                <span class="absolute right-4 bottom-[-1.5rem] font-extrabold text-7xl text-brandInk/5 select-none pointer-events-none">COMP</span>
+            </div>
+
+            <!-- BUTTONS & ACTIONS -->
+            <div class="p-8 border-b border-brandBorder bg-white">
+                <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Botões e Ações (Buttons &amp; Hover Effects)</h3>
+                <div class="flex flex-wrap gap-6 items-center">
+                    
+                    <!-- Shimmer Rotating Border Button -->
+                    <div class="flex flex-col gap-2 items-center">
+                        <div class="btn-beam" role="button">
+                            <div class="btn-beam-border"></div>
+                            <div class="btn-beam-inner">
+                                <div class="btn-beam-shimmer"></div>
+                                Explorar Estúdio
+                                <iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon>
+                            </div>
+                        </div>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-beam (Borda Giratória + Shimmer)</span>
+                    </div>
+
+                    <!-- Primary Action -->
+                    <div class="flex flex-col gap-2 items-center">
+                        <button class="btn-primary">
+                            Ação Principal
+                            <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+                        </button>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-primary (Preenchido)</span>
+                    </div>
+
+                    <!-- Outline Action -->
+                    <div class="flex flex-col gap-2 items-center">
+                        <button class="btn-outline">
+                            Ação Secundária
+                        </button>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-outline (Borda Sólida)</span>
+                    </div>
+
+                    <!-- Ghost Link -->
+                    <div class="flex flex-col gap-2 items-center">
+                        <button class="btn-ghost">
+                            Link de Texto
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="text-sm"></iconify-icon>
+                        </button>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-ghost (Link sem borda)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INPUT FIELDS -->
+            <div class="p-8 border-b border-brandBorder bg-white/75">
+                <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Campos de Entrada (Input Fields &amp; Validation States)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-brandMuted mb-2">Campo Padrão</label>
+                        <input type="text" class="input-base" placeholder="Seu nome..." />
+                        <span class="font-mono text-[10px] text-brandMuted mt-1 block">Estado padrão/inicial</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-brandMuted mb-2">Estado de Erro</label>
+                        <input type="text" class="input-base input-error" value="Valor incorreto" />
+                        <span class="font-mono text-[10px] text-red-600 mt-1 block">E-mail inválido</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-brandMuted mb-2">Estado de Sucesso</label>
+                        <input type="text" class="input-base input-success" value="Sucesso na validação" />
+                        <span class="font-mono text-[10px] text-green-600 mt-1 block">E-mail válido</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARDS GRID (ZOOM, LIORA CORNER CLIP & FLASHLIGHT) -->
+            <div class="p-8 border-b border-brandBorder bg-white">
+                <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Cartões (Premium Cards System)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Zoom Card -->
+                    <div class="card-base rounded-xl overflow-hidden reveal">
+                        <div class="relative overflow-hidden aspect-video bg-brandBorder">
+                            <img src="../assets/images/e4514c63-6bbd-4f90-a84b-21d568_0e16692701f2.jpg" alt="Visual" class="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-105 transition-all duration-700" />
+                        </div>
+                        <div class="p-6">
+                            <span class="font-mono text-[10px] text-sage font-bold uppercase tracking-wider block mb-1">Nexus Design</span>
+                            <h4 class="text-lg font-bold text-brandInk mb-2">Arquitetura Minimalista</h4>
+                            <p class="text-xs text-brandMuted">Card base retangular clássico de Nexus com efeito de transição de cor cinza e zoom na imagem.</p>
+                        </div>
+                    </div>
+
+                    <!-- Liora Corner Clipped Card -->
+                    <div class="liora-card p-6 reveal delay-100 flex flex-col justify-between min-h-[250px]">
+                        <div>
+                            <div class="flex justify-between items-center mb-6">
+                                <span class="font-mono text-[10px] text-brandMuted">CATEGORIA 02</span>
+                                <span class="w-3 h-3 bg-sage rounded-full"></span>
+                            </div>
+                            <h4 class="text-lg font-bold text-brandInk mb-2">Chanfro Premium</h4>
+                            <p class="text-xs text-brandMuted">Estética polígono inspirada em Liora usando CSS `clip-path` nas bordas inferiores direitas para dar um visual conceitual.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-xs font-bold text-brandInk uppercase tracking-wider">Ver Mais</span>
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="text-sage text-base"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Flashlight mouse tracking Card -->
+                    <div class="flashlight-card border border-brandBorder bg-white/70 p-6 rounded-xl reveal delay-200 flex flex-col justify-between min-h-[250px]" id="flashlight-container">
+                        <div>
+                            <div class="w-10 h-10 rounded-lg bg-sage/10 flex items-center justify-center text-sage text-xl mb-6">
+                                <iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon>
+                            </div>
+                            <h4 class="text-lg font-bold text-brandInk mb-2">Flashlight Card</h4>
+                            <p class="text-xs text-brandMuted font-sans">Passe o mouse por cima deste card. Você verá um brilho radial suave sutil que segue precisamente as coordenadas do seu cursor.</p>
+                        </div>
+                        <span class="font-mono text-[10px] text-brandMuted">Luz dinâmica inteligente</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MODAL DEMO SANDBOX -->
+            <div class="p-8 border-b border-brandBorder bg-white/50">
+                <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-4">Janela Modal (Modal Overlays with Backdrop Blurs)</h3>
+                <div>
+                    <button class="btn-primary" onclick="openModal('demo-modal')">
+                        Abrir Janela Modal
+                        <iconify-icon icon="solar:window-frame-linear" class="text-base"></iconify-icon>
+                    </button>
+                </div>
+
+                <!-- Overlay do Modal -->
+                <div class="modal-overlay" id="demo-modal" onclick="closeModalOnOverlay(event, 'demo-modal')">
+                    <div class="modal-panel shadow-2xl">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-brandInk">Modal de Confirmação</h3>
+                                <p class="text-xs text-brandMuted mt-1">Efeito elástico de entrada e desfoque no fundo.</p>
+                            </div>
+                            <button class="text-brandMuted hover:text-brandInk text-2xl transition-colors" onclick="closeModal('demo-modal')">
+                                <iconify-icon icon="solar:close-circle-linear"></iconify-icon>
+                            </button>
+                        </div>
+                        
+                        <p class="text-sm text-brandMuted leading-relaxed mb-6">
+                            Este modal utiliza desfoque de fundo nativo (`backdrop-filter`) de Liora e Nexus, além de uma transição elástica que expande e centraliza no viewport. Clique fora dele ou em cancelar para fechar.
+                        </p>
+
+                        <div class="flex justify-end gap-3">
+                            <button class="btn-outline text-xs py-2 px-4" onclick="closeModal('demo-modal')">Cancelar</button>
+                            <button class="btn-primary text-xs py-2 px-4" onclick="closeModal('demo-modal')">Confirmar Ação</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BADGES & TOOLTIPS SHOWCASE -->
+            <div class="p-8 bg-white">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Badges -->
+                    <div>
+                        <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Badges (Etiquetas)</h3>
+                        <div class="flex flex-wrap gap-3 items-center">
+                            <span class="badge badge-default">Padrão</span>
+                            <span class="badge badge-sage">Sage</span>
+                            <span class="badge badge-outline">Contorno</span>
+                            <span class="badge badge-glass">Vidro (Glass)</span>
+                            <span class="badge badge-outline">
+                                <span class="w-1.5 h-1.5 bg-sage rounded-full live-pulse"></span>
+                                Live Status
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Tooltips -->
+                    <div>
+                        <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Tooltips (Dicas de Hover)</h3>
+                        <div class="flex gap-8 items-center">
+                            
+                            <div class="tooltip-wrapper">
+                                <button class="btn-outline py-2 px-4 text-xs">Passe o mouse aqui</button>
+                                <div class="tooltip-box">Mensagem de Ajuda! &bull; V5</div>
+                            </div>
+
+                            <div class="tooltip-wrapper">
+                                <iconify-icon icon="solar:info-circle-linear" class="text-2xl text-brandMuted cursor-pointer hover:text-sage transition-colors"></iconify-icon>
+                                <div class="tooltip-box">Informações detalhadas sobre o fluxo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO 5: ICONOGRAFIA (SOLAR & MDI INTEGRADOS)
+        ========================================================= -->
+        <section id="iconography" class="relative z-10 border-b border-brandBorder bg-white/30">
+            <div class="px-8 py-10 bg-white/50 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 04</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Iconografia</h2>
+                <span class="absolute right-4 bottom-[-1.5rem] font-extrabold text-7xl text-brandInk/5 select-none pointer-events-none">ICONS</span>
+            </div>
+
+            <!-- ICONS LIBRARY GRID -->
+            <div class="p-8 bg-white">
+                <p class="text-xs text-brandMuted mb-6 font-mono">Clique em qualquer ícone para copiar sua tag de código HTML.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-4">
+                    
+                    <!-- Atom -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:atom-linear')">
+                        <iconify-icon icon="solar:atom-linear" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">atom</span>
+                    </div>
+
+                    <!-- Layers -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:layers-minimalistic-linear')">
+                        <iconify-icon icon="solar:layers-minimalistic-linear" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">layers</span>
+                    </div>
+
+                    <!-- Arrow Right Up -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:arrow-right-up-linear')">
+                        <iconify-icon icon="solar:arrow-right-up-linear" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">arrow-rup</span>
+                    </div>
+
+                    <!-- Arrow Right -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:arrow-right-linear')">
+                        <iconify-icon icon="solar:arrow-right-linear" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">arrow-r</span>
+                    </div>
+
+                    <!-- Shield Check -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:shield-check-linear')">
+                        <iconify-icon icon="solar:shield-check-linear" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">shield</span>
+                    </div>
+
+                    <!-- Leaf -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:leaf-linear')">
+                        <iconify-icon icon="solar:leaf-linear" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">leaf</span>
+                    </div>
+
+                    <!-- Calendar -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:calendar-linear')">
+                        <iconify-icon icon="solar:calendar-linear" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">calendar</span>
+                    </div>
+
+                    <!-- Map point -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:map-point-linear')">
+                        <iconify-icon icon="solar:map-point-linear" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">map-point</span>
+                    </div>
+
+                    <!-- Star -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:star-bold')">
+                        <iconify-icon icon="solar:star-bold" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">star-bold</span>
+                    </div>
+
+                    <!-- Magic stick -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('solar:magic-stick-3-linear')">
+                        <iconify-icon icon="solar:magic-stick-3-linear" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">magic-stick</span>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('mdi:instagram')">
+                        <iconify-icon icon="mdi:instagram" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">instagram</span>
+                    </div>
+
+                    <!-- Facebook -->
+                    <div class="border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sage hover:-translate-y-1 transition-all cursor-pointer bg-white/40 group" onclick="copyIcon('mdi:facebook')">
+                        <iconify-icon icon="mdi:facebook" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sage"></iconify-icon>
+                        <span class="font-mono text-[9px] text-brandMuted">facebook</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO 6: ANIMAÇÕES (CATÁLOGO DE KEYFRAMES E TRANSIÇÕES)
+        ========================================================= -->
+        <section id="animations" class="relative z-10 border-b border-brandBorder bg-white/30">
+            <div class="px-8 py-10 bg-white/50 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 05</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Movimento &amp; Animação</h2>
+                <span class="absolute right-4 bottom-[-1.5rem] font-extrabold text-7xl text-brandInk/5 select-none pointer-events-none">MOVE</span>
+            </div>
+
+            <!-- TRANSITIONS SPECIFICATION -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-8 border-b border-brandBorder bg-white">
+                <div class="flex flex-col gap-2">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Suave / Padrão</span>
+                    <h4 class="font-mono text-sm font-bold text-brandInk">--ease-soft</h4>
+                    <p class="text-xs text-brandMuted">Utilizada para cores de botões, hovers rápidos, mudando propriedades em 0.25s a 0.3s.</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Abertura e Reveals</span>
+                    <h4 class="font-mono text-sm font-bold text-brandInk">--ease-out</h4>
+                    <p class="text-xs text-brandMuted">Utilizada para reveals de rolagem e efeitos de escorregar. Traz amortecimento natural de inércia.</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Bouncy Elástico</span>
+                    <h4 class="font-mono text-sm font-bold text-brandInk">--ease-elastic</h4>
+                    <p class="text-xs text-brandMuted">Perfeito para popups, modais e tooltips. Oferece aquele retorno elástico (rebote) de toque físico.</p>
+                </div>
+            </div>
+
+            <!-- KEYFRAMES CATALOG GRID -->
+            <div class="p-8 bg-white/80">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    
+                    <!-- Float Y -->
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="w-10 h-10 rounded-full bg-sage flex items-center justify-center text-white mb-4 hero-float-soft">
+                            <iconify-icon icon="solar:atom-linear"></iconify-icon>
+                        </div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.hero-float-soft</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Flutuação Y cíclica suave</p>
+                    </div>
+
+                    <!-- Spin Slow -->
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="w-10 h-10 rounded-full bg-warmBeige flex items-center justify-center text-white mb-4 spin-slow">
+                            <iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon>
+                        </div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.spin-slow</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Rotação infinita de 12s</p>
+                    </div>
+
+                    <!-- Live Pulse -->
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="w-4 h-4 rounded-full bg-sage mb-6 live-pulse"></div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.live-pulse</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Pulsação de status ativo</p>
+                    </div>
+
+                    <!-- Scan Line -->
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px] relative overflow-hidden">
+                        <div class="scan-line" style="animation-duration:3s;"></div>
+                        <iconify-icon icon="solar:layers-minimalistic-linear" class="text-brandMuted text-3xl mb-4"></iconify-icon>
+                        <span class="font-mono text-xs text-brandInk font-bold">.scan-line</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Efeito radar de barreira vertical</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             RODAPÉ (PREMIUM FOOTER FUSÃO)
+        ========================================================= -->
+        <footer class="relative bg-brandInk text-white pt-16 pb-8 overflow-hidden z-10 border-t border-brandBorder animated-gradient-bg-dark">
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 bg-sage rounded flex items-center justify-center text-xs font-bold text-white">AN</span>
+                        <span class="font-bold tracking-tight text-lg font-flex">Aura &amp; Nexus</span>
+                    </div>
+                    <p class="text-xs text-white/50 leading-relaxed max-w-xs">
+                        Fusão estética modular de design systems de alto padrão arquitetônico e rotinas residenciais tranquilas.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs text-sage font-bold tracking-wider uppercase mb-4">Superfícies</h4>
+                    <div class="flex flex-col gap-2 text-xs text-white/60">
+                        <a href="#typography" class="hover:text-white transition-colors">Tipografia</a>
+                        <a href="#colors" class="hover:text-white transition-colors">Paleta de Cores</a>
+                        <a href="#components" class="hover:text-white transition-colors">Componentes</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs text-sage font-bold tracking-wider uppercase mb-4">Projetos</h4>
+                    <div class="flex flex-col gap-2 text-xs text-white/60">
+                        <span class="cursor-default">Liora Home Care</span>
+                        <span class="cursor-default">Nexus Architecture</span>
+                        <span class="cursor-default">Aura Build Engine</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs text-sage font-bold tracking-wider uppercase mb-4">Design Integrado</h4>
+                    <p class="text-xs text-white/50 leading-relaxed">
+                        Sistema modular interativo baseado na estética minimalista e no foco nos detalhes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Foot -->
+            <div class="max-w-6xl mx-auto px-6 border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-white/40 gap-4">
+                <span>© 2026 Aura &amp; Nexus Group. Todos os direitos reservados.</span>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacidade</a>
+                    <a href="#" class="hover:text-white transition-colors">Diretrizes</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         LOGICA JAVASCRIPT UNIFICADA
+         (Flashlight mouse, Modal, Sandbox Typo, Sticky Nav, reveals)
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Sticky Nav Style Adjustment on Scroll
+            const siteNav = document.getElementById('site-nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    siteNav.style.backdropFilter = 'blur(16px)';
+                    siteNav.style.webkitBackdropFilter = 'blur(16px)';
+                    siteNav.style.background = 'rgba(234, 234, 229, 0.8)';
+                    siteNav.style.padding = '0.5rem 0';
+                } else {
+                    siteNav.style.backdropFilter = 'none';
+                    siteNav.style.webkitBackdropFilter = 'none';
+                    siteNav.style.background = '#EAEAE5';
+                    siteNav.style.padding = '1rem 0';
+                }
+            }, { passive: true });
+
+            // 2. IntersectionObserver scroll reveals
+            const revealItems = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target); // Trigger only once
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+            
+            revealItems.forEach(item => revealObserver.observe(item));
+
+            // 3. Flashlight mouse tracking effect inside Cards
+            const flashCards = document.querySelectorAll('.flashlight-card');
+            flashCards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // 4. Interactive Typography Sandbox Logic
+            const selectFont = document.getElementById('select-font');
+            const slideSize = document.getElementById('slide-size');
+            const slideWeight = document.getElementById('slide-weight');
+            const slideHeight = document.getElementById('slide-height');
+            const slideSpacing = document.getElementById('slide-spacing');
+
+            const valSize = document.getElementById('val-size');
+            const valWeight = document.getElementById('val-weight');
+            const valHeight = document.getElementById('val-height');
+            const valSpacing = document.getElementById('val-spacing');
+            const sandboxOutput = document.getElementById('sandbox-output');
+
+            function updateSandbox() {
+                const font = selectFont.value;
+                const size = slideSize.value;
+                const weight = slideWeight.value;
+                const lHeight = slideHeight.value;
+                const spacing = slideSpacing.value;
+
+                valSize.textContent = `${size}px`;
+                valWeight.textContent = weight;
+                valHeight.textContent = lHeight;
+                valSpacing.textContent = `${spacing}em`;
+
+                sandboxOutput.style.fontFamily = `"${font}", sans-serif`;
+                sandboxOutput.style.fontSize = `${size}px`;
+                sandboxOutput.style.fontWeight = weight;
+                sandboxOutput.style.lineHeight = lHeight;
+                sandboxOutput.style.letterSpacing = `${spacing}em`;
+            }
+
+            selectFont.addEventListener('input', updateSandbox);
+            slideSize.addEventListener('input', updateSandbox);
+            slideWeight.addEventListener('input', updateSandbox);
+            slideHeight.addEventListener('input', updateSandbox);
+            slideSpacing.addEventListener('input', updateSandbox);
+
+            // Enable inline editing inside sandbox output box
+            sandboxOutput.setAttribute('contenteditable', 'true');
+
+            // 5. Click-to-copy color code helper
+            window.copyColor = (hexValue) => {
+                navigator.clipboard.writeText(hexValue).then(() => {
+                    alert(`Cor ${hexValue} copiada para a área de transferência!`);
+                }).catch(err => {
+                    console.error('Falha ao copiar cor: ', err);
+                });
+            };
+
+            // 6. Click-to-copy iconify tag helper
+            window.copyIcon = (iconName) => {
+                const tag = `<iconify-icon icon="${iconName}"></iconify-icon>`;
+                navigator.clipboard.writeText(tag).then(() => {
+                    alert(`Código HTML do ícone copiado: ${tag}`);
+                }).catch(err => {
+                    console.error('Falha ao copiar ícone: ', err);
+                });
+            };
+
+            // 7. Modals trigger controllers
+            window.openModal = (modalId) => {
+                document.getElementById(modalId).classList.add('open');
+            };
+            window.closeModal = (modalId) => {
+                document.getElementById(modalId).classList.remove('open');
+            };
+            window.closeModalOnOverlay = (e, modalId) => {
+                if (e.target.id === modalId) {
+                    closeModal(modalId);
+                }
+            };
+        });
+    </script>
+</body>
+</html>

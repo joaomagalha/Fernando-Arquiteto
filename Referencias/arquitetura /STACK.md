@@ -1,0 +1,11 @@
+- **Urbanist** — fonte principal do corpo utilizada em toda a interface para textos, labels, botões e navegação
+- **Playfair Display** — fonte serifada itálica usada como acento tipográfico em títulos e citações de destaque
+- **Tailwind CSS** — framework de utilitários CSS usado para classes auxiliares inline no HTML
+- **Iconify / iconify-icon** — biblioteca de ícones (Solar e MDI) usada em botões, cards, listas de funcionalidades e rodapé
+- **Google Fonts** — CDN de fontes para Urbanist e Playfair Display
+- **IntersectionObserver API** — API nativa do navegador usada para acionar animações de scroll-reveal em todas as seções
+- **CSS clip-path** — utilizado extensivamente para criar formas em chanfro (octágono/polígono) em cards, botões, nav e o frame do hero
+- **CSS backdrop-filter** — efeito de desfoque de fundo (blur) aplicado na barra de navegação, eyebrow badges e card flutuante do hero
+- **CSS custom properties (variáveis)** — sistema de design tokens definidos em :root para cores, sombras e superfícies
+- **CSS radial-gradient + linear-gradient** — usados em fundos de seção, overlays do hero, cards e rodapé
+- **Google Analytics 4 (GA4)** — presente no código original via script gtag; não incluído no design-system por ser um rastreador externo

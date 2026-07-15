@@ -1,0 +1,58 @@
+/* =========================================================
+SERVICES CATALOG — section 2
+========================================================= */
+.services-catalog{position:relative;width:100%;background:radial-gradient(circle at top left,rgba(143,160,140,0.08),transparent 24%),linear-gradient(180deg,#eef2ec 0%,#e8ede6 100%);border-top:1px solid rgba(143,160,140,0.12);border-bottom:1px solid rgba(143,160,140,0.12);overflow:hidden;}
+.services-catalog-shell{max-width:1400px;margin:0 auto;padding:116px 28px 124px;}
+.services-catalog-head{max-width:1080px;margin:0 auto 64px;text-align:center;}
+.services-catalog-title{margin:0;color:var(--hc-text);font-size:clamp(3rem,5vw,5.2rem);line-height:0.95;letter-spacing:-0.06em;font-weight:600;}
+.services-catalog-title-accent{color:#4f5d4d;}
+.services-catalog-description{max-width:58ch;margin:28px auto 0;color:rgba(47,49,45,0.68);font-size:18px;line-height:1.75;}
+.services-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;}
+.service-catalog-column{display:grid;grid-template-rows:repeat(2,1fr);gap:16px;}
+.service-catalog-card{position:relative;display:flex;flex-direction:column;height:100%;padding:28px;background:linear-gradient(180deg,rgba(236,242,234,0.96) 0%,rgba(230,237,228,0.98) 100%);border:1px solid rgba(143,160,140,0.10);box-shadow:0 10px 22px rgba(32,28,23,0.04),0 2px 8px rgba(32,28,23,0.025);transition:background 180ms ease,box-shadow 180ms ease,transform 180ms ease,border-color 180ms ease;}
+.service-catalog-column.is-outer .service-catalog-card{background:linear-gradient(180deg,rgba(223,232,220,0.98) 0%,rgba(216,226,213,0.99) 100%);}
+.service-catalog-column.is-middle .service-catalog-card{background:linear-gradient(180deg,rgba(244,248,241,0.96) 0%,rgba(239,245,236,0.98) 100%);}
+.service-catalog-card:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(32,28,23,0.05),0 4px 10px rgba(32,28,23,0.03);}
+.service-catalog-media{position:relative;margin-bottom:22px;overflow:hidden;background:#d9ded7;aspect-ratio:16/10;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);box-shadow:0 10px 24px rgba(32,28,23,0.06);}
+.service-catalog-media img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 700ms ease;}
+.service-catalog-card:hover .service-catalog-media img{transform:scale(1.04);}
+.service-catalog-body{display:flex;flex-direction:column;flex:1;}
+.service-catalog-label{margin:0 0 4px;color:var(--hc-text);font-size:18px;line-height:1.15;letter-spacing:-0.03em;font-weight:700;}
+.service-catalog-meta{margin:0 0 14px;color:#6e816b;font-size:10px;font-weight:700;letter-spacing:0.20em;text-transform:uppercase;}
+.service-catalog-copy{margin:0;color:rgba(47,49,45,0.68);font-size:15px;line-height:1.75;}
+.service-catalog-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;color:var(--hc-text);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;}
+.service-catalog-link iconify-icon{transition:transform 180ms ease;}
+.service-catalog-card:hover .service-catalog-link iconify-icon{transform:translateX(2px);}
+.services-catalog-cta-wrap{display:flex;justify-content:center;margin-top:56px;}
+.services-catalog-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;background:var(--hc-accent);color:#fcfaf7;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;transition:background 180ms ease,transform 180ms ease;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);}
+.services-catalog-button:hover{background:var(--hc-accent-dark);transform:translateY(-1px);}
+@media(max-width:1080px){.services-catalog-shell{padding:102px 24px 112px;}.services-catalog-head{max-width:860px;margin-bottom:52px;}.services-catalog-description{max-width:46ch;}.services-catalog-grid{grid-template-columns:1fr;}.service-catalog-column{grid-template-rows:auto;}}
+@media(max-width:720px){.services-catalog-shell{padding:88px 16px 94px;}.services-catalog-description{max-width:100%;font-size:16px;}.service-catalog-card{padding:22px;}.service-catalog-label{font-size:17px;}.services-catalog-cta-wrap{margin-top:42px;}}
+/* =========================================================
+STANDARD OF CARE — section 3
+========================================================= */
+.standard-care{position:relative;width:100%;background:radial-gradient(circle at top right,rgba(143,160,140,0.05),transparent 22%),linear-gradient(180deg,#f8faf6 0%,#f2f5f0 100%);border-top:1px solid rgba(143,160,140,0.08);border-bottom:1px solid rgba(143,160,140,0.08);}
+.standard-care-shell{max-width:1400px;margin:0 auto;padding:116px 28px 124px;}
+.standard-care-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:52px;}
+.standard-care-head-copy{max-width:760px;}
+.standard-care-title{margin:0;color:var(--hc-text);font-size:clamp(2.6rem,4.6vw,4.6rem);line-height:0.95;letter-spacing:-0.06em;font-weight:600;}
+.standard-care-description{margin:14px 0 0;max-width:42ch;color:rgba(47,49,45,0.68);font-size:18px;line-height:1.75;}
+.standard-care-link{display:inline-flex;align-items:center;gap:10px;color:var(--hc-text);font-size:14px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap;transition:color 180ms ease,transform 180ms ease;}
+.standard-care-link iconify-icon{transition:transform 180ms ease;}
+.standard-care-link:hover{color:var(--hc-accent-dark);}
+.standard-care-link:hover iconify-icon{transform:translateX(2px);}
+.standard-care-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.standard-care-card{position:relative;min-height:320px;padding:26px 26px 28px;background:linear-gradient(180deg,rgba(238,243,236,0.96) 0%,rgba(231,238,229,0.98) 100%);border:1px solid rgba(143,160,140,0.18);box-shadow:0 10px 24px rgba(82,96,79,0.05),0 2px 8px rgba(82,96,79,0.03);transition:transform 220ms ease,background 220ms ease,border-color 220ms ease,box-shadow 220ms ease;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);}
+.standard-care-card:hover{transform:translateY(-2px);background:linear-gradient(180deg,rgba(242,247,240,0.98) 0%,rgba(235,242,233,1) 100%);border-color:rgba(143,160,140,0.26);box-shadow:0 14px 30px rgba(82,96,79,0.06),0 4px 10px rgba(82,96,79,0.04);}
+.standard-care-card-badge-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px;}
+.standard-care-card-badge{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid rgba(111,127,109,0.22);background:rgba(143,160,140,0.12);color:#5f705d;font-size:12px;font-weight:700;letter-spacing:-0.01em;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);}
+.standard-care-card-badge iconify-icon{color:var(--hc-accent-dark);}
+.standard-care-card-index{color:rgba(47,49,45,0.42);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;}
+.standard-care-card-title{margin:0 0 10px;color:var(--hc-text);font-size:28px;line-height:1.02;letter-spacing:-0.045em;font-weight:600;}
+.standard-care-card-text{margin:0;color:rgba(47,49,45,0.68);font-size:16px;line-height:1.7;}
+.standard-care-card-list{display:grid;gap:12px;margin:24px 0 0;padding:0;list-style:none;}
+.standard-care-card-list li{display:flex;align-items:flex-start;gap:10px;color:rgba(47,49,45,0.74);font-size:15px;line-height:1.6;}
+.standard-care-card-list iconify-icon{color:var(--hc-accent);margin-top:2px;flex:0 0 auto;}
+@media(max-width:1200px){.standard-care-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:1080px){.standard-care-shell{padding:102px 24px 112px;}.standard-care-head{flex-direction:column;align-items:flex-start;margin-bottom:44px;}.standard-care-description{max-width:48ch;}}
+@media(max-width:720px){.standard-care-shell{padding:88px 16px 94px;}.standard-care-grid{grid-template-columns:1fr;gap:18px;}.standard-care-card{min-height:auto;padding:22px 22px 24px;}.standard-care-title{font-size:clamp(2.2rem,10vw,3.2rem);}.standard-care-description{max-width:100%;font-size:16px;}.standard-care-card-title{font-size:24px;}}
