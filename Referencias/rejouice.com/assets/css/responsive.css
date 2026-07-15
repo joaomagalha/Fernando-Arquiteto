@@ -1,0 +1,45 @@
+/* Layout responsiveness and breakpoint adjustments */
+@media (max-width: 479px) {
+  /* Ultra-small devices font scale */
+  :root {
+    font-size: 2.933vw; 
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  /* Small-to-medium device overrides */
+  :root {
+    font-size: 2.2vw;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Tablet layout overrides */
+  .grid-layout {
+    grid-template-columns: repeat(8, 1fr);
+    --grid-size: 8;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Large desktops root scaling limit */
+  :root {
+    font-size: 10px;
+  }
+}
+
+/* Print overrides */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  
+  .layout-header-wrapper,
+  .mobile-menu-toggle,
+  .cursor__wrapper,
+  .full-showreel,
+  .menu-overlay {
+    display: none !important;
+  }
+}

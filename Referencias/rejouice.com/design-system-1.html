@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejouice — Design System &amp; Motion</title>
+<meta name="description" content="Reconstrução do design system e da linguagem de motion da Rejouice: reveals de texto, scroll animations, hover states e microinterações.">
+
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+<!-- Preloader: revela "As marcas de amanhã, hoje.™" palavra a palavra, depois desliza para fora -->
+<div class="preloader">
+  <h2 class="content-title">
+    <div class="word">As</div> <div class="word">marcas</div> <div class="word">de</div> <div class="word">amanhã,</div> <div class="word">hoje.™</div>
+  </h2>
+</div>
+
+<!-- Header fixo, mix-blend-mode: difference -->
+<div class="layout-header-wrapper">
+  <header class="layout-header" id="layout-header">
+    <div class="outer">
+      <div class="inner">
+        <div class="logo-wrapper">
+          <a href="#topo" class="link-logo" aria-label="Página inicial da Rejouice">
+            <div class="svg-wrapper">
+              <svg class="logo" viewBox="0 0 68 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32.606 5.931c0-3.353-2.36-5.23-5.074-5.23S22.46 2.598 22.46 5.93c0 3.353 2.36 5.27 5.073 5.27 2.715 0 5.074-1.936 5.074-5.27M0 10.932h1.73v-5.48c0-1.916 1.004-2.95 2.597-2.95h1.062V.854H4.366C2.262.854 0 2.157 0 5.318zm5.731-5c0 3.525 2.321 5.268 5.055 5.268 2.596 0 4.326-1.418 4.68-3.43h-1.77c-.334 1.17-1.278 1.878-2.871 1.878-1.691 0-3.127-.958-3.284-3.161h7.925a6 6 0 0 0 .06-.843c0-2.453-1.515-4.905-4.8-4.943C7.876.662 5.732 2.655 5.732 5.93M7.58 5.03c.256-1.974 1.495-2.778 3.107-2.778 1.495 0 2.793.785 3.01 2.778zm8.308 6.016h1.022c2.105 0 4.366-1.303 4.366-4.464V.969h-1.73v5.48c0 1.916-1.003 2.95-2.596 2.95h-1.062zm8.36-5.097c0-2.567 1.514-3.697 3.284-3.697s3.285 1.13 3.285 3.697c0 2.472-1.515 3.698-3.285 3.698s-3.284-1.226-3.284-3.698m9.49 1.016c0 3.065 2.4 4.234 4.445 4.234s4.444-1.168 4.444-4.234V.969h-1.73v5.652c0 2.223-1.121 3.046-2.714 3.046s-2.714-.823-2.714-3.046V.97h-1.73zm10.27 3.966h1.731V.969h-1.73zm2.71-5c0 3.352 2.321 5.268 5.075 5.268 2.556 0 4.582-1.533 4.779-4.292h-1.75c-.256 1.84-1.495 2.74-3.069 2.74-1.79 0-3.245-1.226-3.245-3.698 0-2.567 1.475-3.697 3.226-3.697 1.553 0 2.851.613 3.087 2.452h1.75C56.376 1.985 54.31.701 51.774.701c-2.714 0-5.054 1.897-5.054 5.23m10.688 0c0 3.525 2.32 5.268 5.054 5.268 2.596 0 4.327-1.418 4.681-3.43h-1.77c-.334 1.17-1.278 1.878-2.871 1.878-1.692 0-3.127-.958-3.285-3.161h7.926a6 6 0 0 0 .059-.843C67.2 3.19 65.686.739 62.401.7c-2.851-.039-4.995 1.954-4.995 5.23m1.849-.901c.255-1.974 1.494-2.778 3.107-2.778 1.495 0 2.793.785 3.009 2.778z" fill="currentColor"/></svg>
+            </div>
+            <p class="alternative"><span class="--word">O</span> <span class="--word">Acelerador</span> <span class="--word">de</span> <span class="--word">Crescimento</span></p>
+          </a>
+        </div>
+
+        <nav class="menu-wrapper">
+          <ul class="menu">
+            <li class="menu-item link-active"><a href="#topo" data-nav-link>Início</a></li>
+            <li class="menu-item link-active"><a href="#trabalhos" data-nav-link>Trabalhos</a></li>
+            <li class="menu-item link-active"><a href="#sobre" data-nav-link>Sobre</a></li>
+            <li class="menu-item link-active"><a href="#abordagem" data-nav-link>Serviços</a></li>
+            <li class="menu-item link-active"><a href="#contato" data-nav-link>Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="book">
+          <a class="b-arrow link-active cta" href="#contato">
+            <span class="icon icon-b">↗</span>
+            <span class="content">Vamos conversar</span>
+            <span class="icon icon-a">↗</span>
+          </a>
+        </div>
+
+        <div class="mobile-menu-toggle">
+          <button class="cta-menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="label-menu">Menu</span>
+            <span class="label-close">Fechar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- Cursor customizado: acompanha o mouse, muda de rótulo sobre o reel -->
+<div class="cursor__wrapper" aria-hidden="true">
+  <div class="logo__wrapper">
+    <svg viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 1 0 L 9 8 L 17 16 L 9 8 L 1 0Z" fill="currentColor" stroke="currentColor"/>
+      <path d="M 17 0 L 9 8 L 1 16 L 9 8 L 17 0Z" fill="currentColor" stroke="currentColor"/>
+    </svg>
+  </div>
+  <div class="text__wrapper"><div></div></div>
+</div>
+
+<!-- Overlay escuro atrás do menu mobile -->
+<div class="menu-overlay"></div>
+
+<!-- Menu mobile em tela cheia -->
+<nav class="mobile-menu" id="mobile-menu">
+  <div class="inner">
+    <div class="button-wrapper">
+      <div class="button-outer">
+        <div class="button-container">
+          <a class="b-arrow" href="#contato">
+            <span class="icon icon-b">↗</span>
+            <span class="content">Vamos conversar</span>
+            <span class="icon icon-a">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="links-container">
+      <div class="link-wrapper"><a class="link router-link-exact-active" href="#topo">Início</a></div>
+      <div class="link-wrapper"><a class="link" href="#trabalhos">Trabalhos</a></div>
+      <div class="link-wrapper"><a class="link" href="#sobre">Sobre</a></div>
+      <div class="link-wrapper"><a class="link" href="#abordagem">Serviços</a></div>
+      <div class="link-wrapper"><a class="link" href="#contato">Contato</a></div>
+    </div>
+
+    <div class="networks-container">
+      <div class="network-wrapper"><a class="network-link" href="https://www.instagram.com/rejouice.studio/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+      <div class="network-wrapper"><a class="network-link" href="https://www.linkedin.com/company/rejouice/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </div>
+</nav>
+
+<main id="topo">
+
+  <!-- ============================================================ -->
+  <!-- HERO — vídeo de fundo, wordmark animado letra a letra, showreel -->
+  <!-- ============================================================ -->
+  <div class="hero-reel">
+    <div class="hero">
+      <div class="logo-wrapper">
+        <svg class="logo" viewBox="0 0 1358 217" fill="white" xmlns="http://www.w3.org/2000/svg" aria-label="Rejouice">
+          <path class="letter" d="M1358,102.2c0-50.7-30.6-101.4-97-102.2-57.6-.8-101,40.4-101,108.1s46.9,108.9,102.1,108.9,87.4-29.3,94.6-70.9h-35.8c-6.8,24.2-25.8,38.8-58,38.8s-63.2-19.8-66.4-65.3h160.2c.8-5.9,1.2-11.5,1.2-17.4ZM1197.4,89.5c5.2-40.8,30.2-57.4,62.8-57.4s56.4,16.2,60.8,57.4h-123.6Z"/>
+          <path class="letter" d="M1045.4,32.1c31.4,0,57.6,12.7,62.4,50.7h35.4C1139.2,26.5,1097.5,0,1046.2,0s-102.1,39.2-102.1,108.1,46.9,108.9,102.5,108.9,92.6-31.7,96.6-88.7h-35.4c-5.2,38-30.2,56.6-62,56.6s-65.6-25.3-65.6-76.4,29.8-76.4,65.2-76.4Z"/>
+          <rect class="letter" x="889.3" y="5.6" width="35" height="205.9"/>
+          <path class="letter" d="M826.5,122.4c0,45.9-22.7,63-54.8,63s-54.8-17-54.8-63V5.6h-35v123.9c0,63.4,48.5,87.5,89.8,87.5s89.8-24.2,89.8-87.5V5.6h-35v116.8Z"/>
+          <path class="letter" d="M556.4,0c-54.8,0-102.5,39.2-102.5,108.1s47.7,108.9,102.5,108.9,102.5-40,102.5-108.9S611.2,0,556.4,0ZM556.4,184.9c-35.8,0-66.4-25.3-66.4-76.4s30.6-76.4,66.4-76.4,66.4,23.4,66.4,76.4-30.6,76.4-66.4,76.4Z"/>
+          <path class="letter" d="M395,118.8c0,39.6-20.3,61-52.5,61h-21.5v34.1h20.7c42.5,0,88.2-26.9,88.2-92.3V5.6h-35v113.2Z"/>
+          <path class="letter" d="M216.8,0c-57.6-.8-100.9,40.4-100.9,108.1s46.9,108.9,102.1,108.9,87.4-29.3,94.6-70.9h-35.8c-6.8,24.2-25.8,38.8-58,38.8s-63.2-19.8-66.4-65.3h160.2c.8-5.9,1.2-11.5,1.2-17.4C313.7,51.5,283.1.8,216.8,0ZM153.2,89.5c5.2-40.8,30.2-57.4,62.8-57.4s56.4,16.2,60.8,57.4h-123.6Z"/>
+          <path class="letter" d="M0,95.4v116h35v-113.2c0-39.6,20.3-61,52.5-61h21.5V3.2h-20.7C45.7,3.2,0,30.1,0,95.4Z"/>
+        </svg>
+      </div>
+
+      <div class="bottom">
+        <div class="taglines">
+          <p class="will-animate">Estratégia, Design, <br> Performance.</p>
+          <p class="will-animate">Agência Global de <br> Criação &amp; Tecnologia.</p>
+        </div>
+        <div class="controls">
+          <div class="icon-wrapper">
+            <svg class="icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="m5.796 9.246-2.97-2.97-.762.782 4.356 4.356 4.356-4.356-.782-.782-2.96 2.96V1.039H5.806z" fill="currentColor"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reel" id="home-reel" role="button" tabindex="0" aria-label="Assistir ao reel completo">
+      <div class="videos-wrapper">
+        <div class="video-wrapper -lg">
+          <div class="media video cover">
+            <video autoplay muted loop playsinline preload="none">
+              <source src="assets/5c006f3b7fb3d19f_reel-short.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="video-wrapper -mb">
+          <div class="media video cover">
+            <video autoplay muted loop playsinline preload="none">
+              <source src="assets/b7f085a73763985a_reel-short-mobile.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+      <h2 class="reel-label link-active">Showreel</h2>
+      <p class="mobile-label">
+        <svg viewBox="0 0 110 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="12" height="14"><path fill-rule="evenodd" clip-rule="evenodd" d="M21 35.12c0-5.566 6.121-8.964 10.871-6.058l53.727 32.875c4.535 2.778 4.535 9.348 0 12.125l-53.727 32.875c-4.75 2.906-10.871-.492-10.871-6.058z" fill="#fff"/></svg>
+        <span>Assistir ao reel</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAGLINE — parágrafo com split de palavras e link sublinhado -->
+  <!-- ============================================================ -->
+  <section class="tagline home-tagline" aria-labelledby="tagline-heading">
+    <h2 id="tagline-heading" class="visually-hidden">Nossa missão</h2>
+    <div class="tagline__wrapper">
+      <div class="space"></div>
+      <p class="content will-animate">Transformamos a visão de fundadores em marcas notáveis, combinando estratégia, design e marketing de performance — tudo sob o mesmo teto. Conheça <a href="#abordagem">nossos serviços</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- KEY-VALUE — "As marcas de amanhã, hoje." -->
+  <!-- ============================================================ -->
+  <section aria-labelledby="key-value-heading">
+    <h2 id="key-value-heading" class="visually-hidden">Quem somos</h2>
+    <div class="key-value">
+      <ul class="list">
+        <li class="item">
+          <div class="split"></div>
+          <div class="title">
+            <h2 class="will-animate">As marcas de amanhã, hoje.</h2>
+          </div>
+          <div class="content">
+            <div class="content-inner">
+              <div class="will-animate">
+                <p>Desde 2013, somos reconhecidos mundialmente por ajudar fundadores a construir marcas que definem mercados.</p>
+                <p><br>Trabalhamos com apenas cinco clientes por ano para dar a cada um o foco e o cuidado que merecem.</p>
+              </div>
+              <a class="b-arrow underlined link-active-full-small" href="#abordagem">
+                <span class="icon icon-b">↗</span>
+                <span class="content">Saiba mais</span>
+                <span class="icon icon-a">↗</span>
+              </a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FEATURED WORKS — scroll snap no mobile, hover bubble no desktop -->
+  <!-- ============================================================ -->
+  <section class="featured-works" id="trabalhos">
+    <div class="heading">
+      <p>Destaques</p>
+      <div class="cta-wrapper">
+        <a class="b-arrow" href="#trabalhos">
+          <span class="icon icon-b">↗</span>
+          <span class="content">Ver os trabalhos</span>
+          <span class="icon icon-a">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="works">
+      <ul class="list">
+        <li class="item">
+          <a href="#trabalhos">
+            <div class="work-wrapper">
+              <div class="thumbnail">
+                <img src="assets/612ef769dfcc90f0_Z1r5Y5bqstJ98aaF_rivian.jpg" alt="Case Rivian" loading="lazy">
+                <div class="logo__wrapper"><img src="assets/834b6cf91cb725c3_Z0ck9pbqstJ970bM_rivian-white.svg" alt="" width="92" height="18"></div>
+              </div>
+              <div class="featured-works-hover__wrapper">
+                <div class="hover-image">
+                  <span class="anime__wrapper"><span>Case Rivian</span></span>
+                  <div class="big image__wrapper">
+                    <div class="media video cover">
+                      <video autoplay muted loop playsinline preload="none">
+                        <source src="assets/f1e53a0bb9d74000_Z2BZfpbqstJ98kkB_RJ-HIGHLIGHT-.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="item">
+          <a href="#trabalhos">
+            <div class="work-wrapper">
+              <div class="thumbnail">
+                <img src="assets/51bc6ab3cade6e47_Z2AYnZbqstJ98i2G_oura-abdul-ov.png" alt="Case Oura Ring" loading="lazy">
+                <div class="logo__wrapper"><img src="assets/76a1481abbd1275b_Z2Ae95bqstJ98i6i_oura-logo-whi.svg" alt="" width="57" height="19"></div>
+              </div>
+              <div class="featured-works-hover__wrapper">
+                <div class="hover-image">
+                  <span class="anime__wrapper"><span>Case Oura Ring</span></span>
+                  <div class="image__wrapper">
+                    <div class="media video cover">
+                      <video autoplay muted loop playsinline preload="none">
+                        <source src="assets/99fe30f752c88ddd_Z2BZoJbqstJ98kkL_RJ-HIGHLIGHT-.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="item">
+          <a href="#trabalhos">
+            <div class="work-wrapper">
+              <div class="thumbnail">
+                <img src="assets/8aaeb7c232f68271_Z2AYnJbqstJ98i2E_moxionpower.2.png" alt="Case Moxion Power" loading="lazy">
+                <div class="logo__wrapper"><img src="assets/edbc1cb4a9dd6dc0_Z2Ae9pbqstJ98i6h_mixion-logo-w.svg" alt="" width="79" height="14"></div>
+              </div>
+              <div class="featured-works-hover__wrapper">
+                <div class="hover-image">
+                  <span class="anime__wrapper"><span>Case Moxion Power</span></span>
+                  <div class="image__wrapper">
+                    <div class="media video cover">
+                      <video autoplay muted loop playsinline preload="none">
+                        <source src="assets/27dbc3f45bee5c3a_Z2BZvpbqstJ98kkM_RJ-HIGHLIGHT-.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- MARQUEE — logos de clientes, ticker automático infinito -->
+  <!-- ============================================================ -->
+  <section class="marquee-section" aria-label="Clientes atendidos">
+    <ul class="marquee__container">
+      <li class="marquee-item">
+        <img src="assets/954a52491e3be503_Z0cA4ZbqstJ970C3_Rivian_logo_a.svg" alt="Rivian" loading="lazy">
+        <img src="assets/d1b739143a4ad506_Z0cAzJbqstJ970Cv_Frame10737146.svg" alt="Cliente Rejouice" loading="lazy">
+        <img src="assets/3d2321718726bc44_Z2LneZbqstJ98pKu_Moxion.svg" alt="Moxion" loading="lazy">
+        <img src="assets/85d15fce02e29260_Z1r07ZbqstJ98aSL_8VCVCFirm.svg" alt="8VC" loading="lazy">
+        <img src="assets/d026e06668db6d27_Z2LlrpbqstJ98pJz_RAPPI.svg" alt="Rappi" loading="lazy">
+        <img src="assets/4b5281986d5eadfb_Z2Lo5ZbqstJ98pLj_HYPERFRAME.svg" alt="Hyperframe" loading="lazy">
+        <img src="assets/e49edf776e83d4fb_Z0cAypbqstJ970Cs_Frame10737146.svg" alt="Cliente Rejouice" loading="lazy">
+        <img src="assets/8d607dc698497145_Z2HXc5bqstJ98naA_Proof.svg" alt="Proof" loading="lazy">
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- REJOUICE EM NÚMEROS — grade de widgets arrastável -->
+  <!-- ============================================================ -->
+  <div class="background-color__wrapper">
+    <section id="contato">
+      <div class="split__wrapper">
+        <div class="split"></div>
+        <div class="contact__wrapper">
+          <span>A Rejouice em Números.</span>
+          <a class="link-active" href="mailto:hello@rejouice.com">hello@rejouice.com</a>
+        </div>
+      </div>
+
+      <div class="widgets__wrapper">
+        <ul class="marquee__container drag">
+
+          <li class="marquee-item">
+            <div class="enter-animation__wrapper">
+              <div class="wrapper">
+                <div class="widget__wrapper full dark">
+                  <div class="card__wrapper">
+                    <div class="top__wrapper">
+                      <div>
+                        <p>60 marcas<br><em>lançadas com sucesso desde 2013</em></p>
+                      </div>
+                    </div>
+                    <div class="bottom__wrapper">
+                      <div class="right"></div>
+                      <div class="left-logos">
+                        <div class="industries-ticker">
+                          <span class="title is-current">Tecnologia</span>
+                          <span class="title">Finanças</span>
+                          <span class="title">E-commerce</span>
+                          <span class="title">Biotecnologia</span>
+                          <span class="title">Automotivo</span>
+                          <span class="title">Saúde</span>
+                          <span class="title">Imobiliário</span>
+                          <span class="title">Moda</span>
+                          <span class="title">Energia</span>
+                          <span class="title">Varejo</span>
+                          <span class="title">Indústria</span>
+                          <span class="title">Software</span>
+                          <span class="title">Bens de Consumo</span>
+                          <span class="title">Transporte</span>
+                          <span class="title">Hotelaria</span>
+                          <span class="title">Defesa</span>
+                          <span class="title">Logística</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="marquee-item">
+            <div class="enter-animation__wrapper">
+              <div class="wrapper">
+                <div class="widget__wrapper small dark">
+                  <div class="card__wrapper">
+                    <div class="top__wrapper">
+                      <div><p>70+ prêmios <br>reconhecidos pelo setor.</p></div>
+                    </div>
+                    <div class="bottom__wrapper">
+                      <div class="right"></div>
+                      <div class="left-logos">
+                        <div class="image-switcher__wrapper">
+                          <div class="media__wrapper active"><img src="assets/1a662fa6e360a58e_Z2AzvpbqstJ98jdY_fwa-logo.svg" alt="FWA" loading="lazy"></div>
+                          <div class="media__wrapper"><img src="assets/a90fb010a4e78510_Z2E1SJbqstJ98lgU_Awwards-logot.svg" alt="Awwards" loading="lazy"></div>
+                          <div class="media__wrapper"><img src="assets/5cb7c503009f224c_Z2FkCZbqstJ98mFM_Behance.svg" alt="Behance" loading="lazy"></div>
+                          <div class="media__wrapper last"><img src="assets/d98f73b53ea4ef51_Z2FkFZbqstJ98mFO_Webby-Awards-.svg" alt="Webby Awards" loading="lazy"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="marquee-item">
+            <div class="enter-animation__wrapper">
+              <div class="wrapper">
+                <div class="widget__wrapper full dark">
+                  <div class="card__wrapper">
+                    <div class="top__wrapper">
+                      <div><p>E-commerce<br><em>mais de 10 anos de experiência</em></p></div>
+                    </div>
+                    <div class="bottom__wrapper"></div>
+                  </div>
+                  <div class="background">
+                    <img src="assets/136695d9c29861e8_Z1m0-JbqstJ98Vh9_pergola-modul.png" alt="" loading="lazy">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="marquee-item">
+            <div class="enter-animation__wrapper">
+              <div class="wrapper">
+                <div class="widget__wrapper small dark">
+                  <div class="card__wrapper">
+                    <div class="top__wrapper">
+                      <div><p>2 Modelos de Parceria<br><em>Clássico / Venture</em></p></div>
+                    </div>
+                    <div class="bottom__wrapper">
+                      <div class="right">
+                        <a class="b-arrow link-active" href="#abordagem">
+                          <span class="icon icon-b">↗</span>
+                          <span class="content">Saiba mais</span>
+                          <span class="icon icon-a">↗</span>
+                        </a>
+                      </div>
+                      <div class="left-logos"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="marquee-item">
+            <div class="enter-animation__wrapper">
+              <div class="wrapper">
+                <div class="widget__wrapper small light">
+                  <div class="card__wrapper">
+                    <div class="top__wrapper">
+                      <span class="title">Aumento de 150%</span>
+                      <span class="sub-title">em LTV:CAC, na média</span>
+                    </div>
+                    <div class="bottom__wrapper">
+                      <div class="left show">15%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="marquee-item">
+            <div class="enter-animation__wrapper">
+              <div class="wrapper">
+                <div class="widget__wrapper medium dark">
+                  <div class="card__wrapper">
+                    <div class="top__wrapper">
+                      <div><p>Catalisamos ~71.000 <br>pré-reservas <em>após o reveal da marca</em><br>(aprox. US$ 5,68 bilhões).</p></div>
+                    </div>
+                    <div class="bottom__wrapper">
+                      <div class="right"></div>
+                      <div class="left-logos">
+                        <div class="image-switcher__wrapper">
+                          <div class="media__wrapper active"><img src="assets/834b6cf91cb725c3_Z0ck9pbqstJ970bM_rivian-white.svg" alt="Rivian" loading="lazy"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="background">
+                    <div class="media video cover">
+                      <video autoplay muted loop playsinline preload="none">
+                        <source src="assets/2c07722300bfbd33_Z2lj25bqstJ98yZV_RJ-WIDGET-RIV.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="marquee-item">
+            <div class="enter-animation__wrapper">
+              <div class="wrapper">
+                <div class="widget__wrapper small light">
+                  <div class="card__wrapper">
+                    <div class="top__wrapper">
+                      <div><p>US$ 5M+ em novos negócios<br><em>gerados em até 90 dias do lançamento</em></p></div>
+                    </div>
+                    <div class="bottom__wrapper">
+                      <div class="right">
+                        <a class="b-arrow link-active" href="#trabalhos">
+                          <span class="icon icon-b">↗</span>
+                          <span class="content">Estudo de caso</span>
+                          <span class="icon icon-a">↗</span>
+                        </a>
+                      </div>
+                      <div class="left-logos"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="marquee-item">
+            <div class="enter-animation__wrapper">
+              <div class="wrapper">
+                <div class="widget__wrapper full light">
+                  <div class="card__wrapper">
+                    <div class="top__wrapper">
+                      <span>2 Escritórios</span>
+                      <div class="office__wrapper active" data-office="san-diego">
+                        <span>San Diego, EUA</span>
+                        <span data-office-time>—</span>
+                      </div>
+                      <div class="office__wrapper" data-office="paris">
+                        <span>Paris, França</span>
+                        <span data-office-time>—</span>
+                      </div>
+                    </div>
+                    <div class="bottom__wrapper">
+                      <div class="clock__wrapper">
+                        <svg viewBox="0 0 270 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <circle cx="135" cy="135" r="115" stroke="black" stroke-opacity="0.42" stroke-width="27" stroke-dasharray="0.5 14.55"/>
+                          <circle cx="135" cy="135" r="8.5" stroke="#010101" stroke-width="15"/>
+                        </svg>
+                        <div class="time-needle__wrapper">
+                          <div class="needle seconds"></div>
+                          <div class="needle minutes"></div>
+                          <div class="needle hours"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- NOSSA ABORDAGEM — reaproveita o componente key-value -->
+  <!-- ============================================================ -->
+  <section class="approach-section" id="abordagem">
+    <h2>Nossa abordagem.</h2>
+    <div class="key-value">
+      <ul class="list">
+        <li class="item">
+          <div class="split"></div>
+          <div class="title"><h3>Uma filosofia simples: <br>qualidade acima de quantidade.</h3></div>
+          <div class="content">
+            <div class="content-inner">
+              <div class="content will-animate-dk">
+                <p>Trabalhamos com cinco clientes por ano para entregar foco e impacto incomparáveis. Cada detalhe é cuidadosamente pensado, cada decisão é estratégica e cada resultado é transformador.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="split"></div>
+          <div class="title"><h3>Performance &amp; emoção.<br>Você precisa das duas.</h3></div>
+          <div class="content">
+            <div class="content-inner">
+              <div class="content will-animate-dk">
+                <p>Criamos marcas que se tornam líderes de categoria. Essas marcas não são construídas apenas sobre produtos: conexão emocional e crescimento sustentável são os dois pilares essenciais para chegar lá. É assim que se constrói retenção e defensores da marca.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VÍDEO CHEIO — clip-path reveal ao entrar no viewport -->
+  <!-- ============================================================ -->
+  <section class="home-video">
+    <div class="image__wrapper">
+      <div class="media video cover">
+        <video autoplay muted loop playsinline preload="none">
+          <source src="assets/1928a3e35e8cd9c8_Z2BbT5bqstJ98kk6_REJOUICE-PORT.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CTA "Conheça-nos / Sobre nós" — troca de texto no hover -->
+  <!-- ============================================================ -->
+  <section class="contact-us-link" id="sobre">
+    <a class="contact-cta__link" href="#topo" aria-label="Conheça-nos — Sobre nós">
+      <span class="contact-cta__stack">
+        <span class="contact-cta__face contact-cta__face--default">Conheça-nos</span>
+        <span class="contact-cta__face contact-cta__face--hover">Sobre nós</span>
+      </span>
+      <span class="contact-cta__bar"></span>
+    </a>
+  </section>
+</main>
+
+<!-- ============================================================ -->
+<!-- SHOWREEL EM TELA CHEIA -->
+<!-- ============================================================ -->
+<div class="full-showreel">
+  <div class="overlay"></div>
+  <div class="video-container">
+    <video class="video" playsinline>
+      <source src="assets/acb8326fbe7f0a6b_reel-full.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay">
+      <div class="video-state">
+        <svg class="icon active" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>
+        <svg class="icon pause-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="#fff"/></svg>
+      </div>
+      <div class="video-bar"><div class="video-current"></div><div class="video-progress"></div></div>
+      <div class="sound-icons">
+        <svg class="active" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="#fff"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zM19 9l-4 4m0-4 4 4" stroke="#fff" stroke-width="1.5"/></svg>
+      </div>
+    </div>
+    <button class="close-mobile" aria-label="Fechar showreel">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- RODAPÉ — versão mobile -->
+<!-- ============================================================ -->
+<footer class="layout-footer">
+  <div class="outer">
+    <div class="top">
+      <div class="left">
+        <div class="links">
+          <ul>
+            <li><a class="link-active" href="#topo">Início</a></li>
+            <li><a class="link-active" href="#trabalhos">Trabalhos</a></li>
+            <li><a class="link-active" href="#sobre">Sobre</a></li>
+            <li><a class="link-active" href="#abordagem">Serviços</a></li>
+            <li><a class="link-active" href="#contato">Contato</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="right">
+        <div class="socials">
+          <ul>
+            <li>
+              <a class="b-arrow" href="https://www.instagram.com/rejouice.studio/" target="_blank" rel="noopener noreferrer">
+                <span class="icon icon-b">↗</span><span class="content">Instagram</span><span class="icon icon-a">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="b-arrow" href="https://www.linkedin.com/company/rejouice/" target="_blank" rel="noopener noreferrer">
+                <span class="icon icon-b">↗</span><span class="content">LinkedIn</span><span class="icon icon-a">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="book">Novos negócios:<br><a class="link-active" href="mailto:hello@rejouice.com">hello@rejouice.com</a></div>
+        <div class="copyright">
+          <a class="link-active" href="#topo">Termos de uso</a>
+          <span>©13—26</span>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="newsletter">
+        <p>Assine nossa newsletter (sem spam)</p>
+        <form data-newsletter>
+          <div class="field">
+            <input type="email" placeholder="E-mail" required>
+            <button class="inline-submit" type="submit" aria-label="Assinar">→</button>
+            <div class="field-message"></div>
+          </div>
+        </form>
+      </div>
+      <div class="logo">
+        <svg viewBox="0 0 1358 217" fill="white" xmlns="http://www.w3.org/2000/svg" aria-label="Rejouice">
+          <path d="M1358,102.2c0-50.7-30.6-101.4-97-102.2-57.6-.8-101,40.4-101,108.1s46.9,108.9,102.1,108.9,87.4-29.3,94.6-70.9h-35.8c-6.8,24.2-25.8,38.8-58,38.8s-63.2-19.8-66.4-65.3h160.2c.8-5.9,1.2-11.5,1.2-17.4ZM1197.4,89.5c5.2-40.8,30.2-57.4,62.8-57.4s56.4,16.2,60.8,57.4h-123.6Z"/>
+          <path d="M1045.4,32.1c31.4,0,57.6,12.7,62.4,50.7h35.4C1139.2,26.5,1097.5,0,1046.2,0s-102.1,39.2-102.1,108.1,46.9,108.9,102.5,108.9,92.6-31.7,96.6-88.7h-35.4c-5.2,38-30.2,56.6-62,56.6s-65.6-25.3-65.6-76.4,29.8-76.4,65.2-76.4Z"/>
+          <rect x="889.3" y="5.6" width="35" height="205.9"/>
+          <path d="M826.5,122.4c0,45.9-22.7,63-54.8,63s-54.8-17-54.8-63V5.6h-35v123.9c0,63.4,48.5,87.5,89.8,87.5s89.8-24.2,89.8-87.5V5.6h-35v116.8Z"/>
+          <path d="M556.4,0c-54.8,0-102.5,39.2-102.5,108.1s47.7,108.9,102.5,108.9,102.5-40,102.5-108.9S611.2,0,556.4,0ZM556.4,184.9c-35.8,0-66.4-25.3-66.4-76.4s30.6-76.4,66.4-76.4,66.4,23.4,66.4,76.4-30.6,76.4-66.4,76.4Z"/>
+          <path d="M395,118.8c0,39.6-20.3,61-52.5,61h-21.5v34.1h20.7c42.5,0,88.2-26.9,88.2-92.3V5.6h-35v113.2Z"/>
+          <path d="M216.8,0c-57.6-.8-100.9,40.4-100.9,108.1s46.9,108.9,102.1,108.9,87.4-29.3,94.6-70.9h-35.8c-6.8,24.2-25.8,38.8-58,38.8s-63.2-19.8-66.4-65.3h160.2c.8-5.9,1.2-11.5,1.2-17.4C313.7,51.5,283.1.8,216.8,0ZM153.2,89.5c5.2-40.8,30.2-57.4,62.8-57.4s56.4,16.2,60.8,57.4h-123.6Z"/>
+          <path d="M0,95.4v116h35v-113.2c0-39.6,20.3-61,52.5-61h21.5V3.2h-20.7C45.7,3.2,0,30.1,0,95.4Z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================ -->
+<!-- RODAPÉ — versão desktop -->
+<!-- ============================================================ -->
+<div class="footer-wrapper">
+  <footer class="layout-footer">
+    <div class="outer">
+      <div class="top">
+        <div class="left">
+          <h2 class="tagline">Faça uma vez. Faça certo.</h2>
+          <div class="book">Novos negócios:<br><a class="link-active" href="mailto:hello@rejouice.com">hello@rejouice.com</a></div>
+          <div class="newsletter">
+            <p>Assine nossa newsletter (sem spam)</p>
+            <form data-newsletter>
+              <div class="field">
+                <input type="email" placeholder="E-mail" required>
+                <button class="inline-submit" type="submit" aria-label="Assinar">→</button>
+                <div class="field-message"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="right">
+          <div class="links">
+            <ul>
+              <li><a class="link-active" href="#topo">Início</a></li>
+              <li><a class="link-active" href="#trabalhos">Trabalhos</a></li>
+              <li><a class="link-active" href="#sobre">Sobre</a></li>
+              <li><a class="link-active" href="#abordagem">Serviços</a></li>
+              <li><a class="link-active" href="#contato">Contato</a></li>
+            </ul>
+          </div>
+          <div class="socials">
+            <ul>
+              <li>
+                <a class="b-arrow" href="https://www.instagram.com/rejouice.studio/" target="_blank" rel="noopener noreferrer">
+                  <span class="icon icon-b">↗</span><span class="content">Instagram</span><span class="icon icon-a">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="b-arrow" href="https://www.linkedin.com/company/rejouice/" target="_blank" rel="noopener noreferrer">
+                  <span class="icon icon-b">↗</span><span class="content">LinkedIn</span><span class="icon icon-a">↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="location">
+            <span>San Diego—EUA</span>
+            <span>Paris—França</span>
+          </div>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="copyright">
+          <a class="link-active" href="#topo">Termos de uso</a>
+          <span>©13—26</span>
+        </div>
+        <div class="logo">
+          <svg viewBox="0 0 1358 217" fill="white" xmlns="http://www.w3.org/2000/svg" aria-label="Rejouice">
+            <path d="M1358,102.2c0-50.7-30.6-101.4-97-102.2-57.6-.8-101,40.4-101,108.1s46.9,108.9,102.1,108.9,87.4-29.3,94.6-70.9h-35.8c-6.8,24.2-25.8,38.8-58,38.8s-63.2-19.8-66.4-65.3h160.2c.8-5.9,1.2-11.5,1.2-17.4ZM1197.4,89.5c5.2-40.8,30.2-57.4,62.8-57.4s56.4,16.2,60.8,57.4h-123.6Z"/>
+            <path d="M1045.4,32.1c31.4,0,57.6,12.7,62.4,50.7h35.4C1139.2,26.5,1097.5,0,1046.2,0s-102.1,39.2-102.1,108.1,46.9,108.9,102.5,108.9,92.6-31.7,96.6-88.7h-35.4c-5.2,38-30.2,56.6-62,56.6s-65.6-25.3-65.6-76.4,29.8-76.4,65.2-76.4Z"/>
+            <rect x="889.3" y="5.6" width="35" height="205.9"/>
+            <path d="M826.5,122.4c0,45.9-22.7,63-54.8,63s-54.8-17-54.8-63V5.6h-35v123.9c0,63.4,48.5,87.5,89.8,87.5s89.8-24.2,89.8-87.5V5.6h-35v116.8Z"/>
+            <path d="M556.4,0c-54.8,0-102.5,39.2-102.5,108.1s47.7,108.9,102.5,108.9,102.5-40,102.5-108.9S611.2,0,556.4,0ZM556.4,184.9c-35.8,0-66.4-25.3-66.4-76.4s30.6-76.4,66.4-76.4,66.4,23.4,66.4,76.4-30.6,76.4-66.4,76.4Z"/>
+            <path d="M395,118.8c0,39.6-20.3,61-52.5,61h-21.5v34.1h20.7c42.5,0,88.2-26.9,88.2-92.3V5.6h-35v113.2Z"/>
+            <path d="M216.8,0c-57.6-.8-100.9,40.4-100.9,108.1s46.9,108.9,102.1,108.9,87.4-29.3,94.6-70.9h-35.8c-6.8,24.2-25.8,38.8-58,38.8s-63.2-19.8-66.4-65.3h160.2c.8-5.9,1.2-11.5,1.2-17.4C313.7,51.5,283.1.8,216.8,0ZM153.2,89.5c5.2-40.8,30.2-57.4,62.8-57.4s56.4,16.2,60.8,57.4h-123.6Z"/>
+            <path d="M0,95.4v116h35v-113.2c0-39.6,20.3-61,52.5-61h21.5V3.2h-20.7C45.7,3.2,0,30.1,0,95.4Z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Motion dependencies -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/InertiaPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+
+<!-- Local scripts -->
+<script src="assets/js/motion-core.js"></script>
+<script src="assets/js/text-animations.js"></script>
+<script src="assets/js/scroll-animations.js"></script>
+<script src="assets/js/hover-interactions.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

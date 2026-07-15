@@ -1,0 +1,103 @@
+/* Initial states for entrance animations */
+.will-animate {
+  opacity: 0;
+}
+
+@media (min-width: 1024px) {
+  .will-animate-dk {
+    opacity: 0;
+  }
+}
+
+/* Dividing line draw reveal */
+.split {
+  background: currentColor;
+  height: 1px;
+  left: 0;
+  opacity: 0.25;
+  position: absolute;
+  transform: scaleX(0);
+  width: 100%;
+}
+
+.split.show {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Text reveal splitting structure rules */
+.extra-split-word {
+  overflow: hidden;
+  vertical-align: bottom;
+  display: inline-block;
+}
+
+.extra-split-line,
+.split-line {
+  overflow: hidden;
+}
+
+.--word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* CSS Keyframes if any (mostly handled by GSAP) */
+
+/* ==================================================== */
+/* ACCESSIBILITY: REDUCED MOTION */
+/* ==================================================== */
+@media (prefers-reduced-motion: reduce) {
+  /* Prevent opacity fades and translations */
+  .will-animate,
+  .will-animate-dk,
+  .logo-wrapper,
+  .logo-wrapper .svg-wrapper,
+  .logo-wrapper .alternative .--word,
+  .menu-item,
+  .book,
+  .--word,
+  .--char {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+
+  /* Disable dynamic line draws */
+  .split {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  /* Disable custom cursor and hovers */
+  .cursor__wrapper,
+  .featured-works-hover__wrapper,
+  .hover-image {
+    display: none !important;
+  }
+
+  /* Stop marquees sliding */
+  .marquee__container {
+    overflow: auto !important;
+  }
+
+  .marquee-item {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* Disable parallax and smooth-scrolling effects */
+  .reel .video-wrapper,
+  .reel video,
+  .video-container,
+  .full-showreel,
+  .full-showreel .video {
+    clip-path: none !important;
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+  }
+}

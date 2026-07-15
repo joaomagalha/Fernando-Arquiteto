@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Design System V3 — Fernando · Edição Branca</title>
+    <meta name="description" content="Design System V3 do estúdio Fernando: edição branca — tipografia, cores, componentes, iconografia e animações sobre uma tela translúcida de travertino, latão e madeira." />
+    <link rel="icon" href="data:," />
+
+    <!-- Google Fonts: Urbanist, Playfair Display, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS + Iconify -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+    <!-- Motion dependencies (mesma stack usada em rejouice.com — GSAP Draggable + Inertia) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Draggable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/InertiaPlugin.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Urbanist', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brandBg: '#FFFFFF',
+                        brandBg2: '#F7F6F1',
+                        brandInk: '#17170F',
+                        brandMuted: '#736F63',
+                        brandBorder: '#E6E3DA',
+                        sage: '#E7C989',
+                        sageDark: '#8A5F22',
+                        warmBeige: '#9C6B45',
+                        warmBeigeLight: '#F1E4D6',
+                        deep: '#0B0B08',
+                        success: '#2F7A52',
+                        danger: '#C1402C',
+                        warning: '#A6720F',
+                        info: '#2B5F9E',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ================================================
+           DESIGN TOKENS (CSS VARIABLES)
+        ================================================ */
+        :root {
+            --color-bg:          #FFFFFF;
+            --color-bg-alt:      #F7F6F1;
+            --color-surface:     #FFFFFF;
+            --color-border:      #E6E3DA;
+            --color-border-soft: rgba(23, 23, 15, 0.07);
+            --color-ink:         #17170F;
+            --color-ink-muted:   #736F63;
+            --color-ink-faint:   #A6A296;
+            --color-deep:        #0B0B08;
+            --color-deep-alt:    #1B160E;
+
+            --color-sage:        #E7C989;
+            --color-sage-dark:   #8A5F22;
+            --color-warm-beige:  #9C6B45;
+            --color-warm-beige-light: #F1E4D6;
+
+            --color-success:     #2F7A52;
+            --color-success-bg:  rgba(47,122,82,0.08);
+            --color-error:       #C1402C;
+            --color-error-bg:    rgba(193,64,44,0.08);
+            --color-warning:     #A6720F;
+            --color-warning-bg:  rgba(166,114,15,0.08);
+            --color-info:        #2B5F9E;
+            --color-info-bg:     rgba(43,95,158,0.08);
+
+            --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-soft:    cubic-bezier(0.4, 0, 0.2, 1);
+
+            --text-xs:    0.75rem;
+            --text-sm:    0.875rem;
+            --text-base:  1rem;
+            --text-lg:    1.125rem;
+            --text-xl:    1.25rem;
+            --text-2xl:   1.5rem;
+            --text-3xl:   1.875rem;
+            --text-4xl:   2.25rem;
+            --text-5xl:   3rem;
+            --text-6xl:   3.75rem;
+            --text-7xl:   4.5rem;
+            --text-8xl:   6rem;
+            --text-display: clamp(4rem, 9vw, 7.5rem);
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Urbanist', 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-ink);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            cursor: default;
+        }
+        body::-webkit-scrollbar { width: 5px; }
+        body::-webkit-scrollbar-track { background: var(--color-bg); }
+        body::-webkit-scrollbar-thumb { background: var(--color-warm-beige); border-radius: 2px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .site-wrap {
+            max-width: 1440px;
+            margin: 0 auto;
+            border-left: 1px solid var(--color-border);
+            border-right: 1px solid var(--color-border);
+            position: relative;
+            background: var(--color-bg);
+        }
+
+        .grid-guides {
+            position: absolute; inset: 0;
+            pointer-events: none;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            z-index: 0;
+            height: 100%; width: 100%;
+        }
+        .grid-guides > * {
+            border-right: 1px solid rgba(23,23,15,0.025);
+            height: 100%;
+        }
+
+        /* Noise texture (film grain) — sutil sobre branco */
+        .noise-overlay {
+            position: fixed; inset: 0; z-index: 60;
+            pointer-events: none;
+            opacity: 0.025;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Cursor glow (mancha ambiente) */
+        #cursor-glow {
+            position: fixed; top: 0; left: 0; width: 640px; height: 640px;
+            border-radius: 9999px; pointer-events: none; z-index: 1;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(231,201,137,0.14) 0%, transparent 65%);
+            mix-blend-mode: multiply;
+            opacity: 0; transition: opacity 0.6s ease;
+        }
+        #cursor-glow.visible { opacity: 1; }
+
+        /* Cursor ring — precisão, inspirado no cursor customizado da Rejouice */
+        #cursor-ring {
+            position: fixed; top: 0; left: 0; width: 54px; height: 54px;
+            border-radius: 9999px; pointer-events: none; z-index: 70;
+            transform: translate(-50%, -50%) scale(0.4);
+            border: 1px solid var(--color-ink);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.35s ease, transform 0.35s var(--ease-elastic), background 0.35s ease;
+            mix-blend-mode: difference;
+        }
+        #cursor-ring.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        #cursor-ring.active { transform: translate(-50%, -50%) scale(2.1); background: rgba(255,255,255,0.06); }
+        #cursor-ring-label {
+            font-family: 'JetBrains Mono', monospace; font-size: 8px;
+            letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink);
+            opacity: 0; transition: opacity 0.3s ease; text-align: center; line-height: 1.2;
+        }
+        #cursor-ring.active #cursor-ring-label { opacity: 1; }
+        @media (pointer: coarse) { #cursor-ring, #cursor-glow { display: none; } }
+
+        /* ================================================
+           ANIMATIONS & TRANSITIONS
+        ================================================ */
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-gradient-bg {
+            background: linear-gradient(135deg, #ffffff 0%, #f7f6f1 35%, #f1e4d6 70%, #ffffff 100%);
+            background-size: 300% 300%;
+            animation: gradientFlow 18s ease infinite;
+        }
+        .animated-gradient-bg-dark {
+            background: linear-gradient(135deg, #0b0b08 0%, #1b160e 35%, #241d10 70%, #0b0b08 100%);
+            background-size: 300% 300%;
+            animation: gradientFlow 18s ease infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(2rem);
+            transition: opacity 1s var(--ease-out), transform 1s var(--ease-out), filter 1s var(--ease-out);
+            filter: blur(5px);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .reveal-left { opacity: 0; transform: translateX(-2rem); transition: opacity 1s var(--ease-out), transform 1s var(--ease-out); }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-scale { opacity: 0; transform: scale(0.92); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+            to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes marqueeScroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .marquee-content {
+            display: flex;
+            animation: marqueeScroll 30s linear infinite;
+            width: max-content;
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50%       { transform: translateY(-12px); }
+        }
+        .hero-float-soft { animation: floatY 6s ease-in-out infinite; }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(138,95,34,0.25); }
+            50%       { box-shadow: 0 0 30px 10px rgba(138,95,34,0.32); }
+        }
+        .live-pulse { animation: pulseGlow 2.5s ease-in-out infinite; }
+
+        @keyframes borderRotate { to { transform: rotate(360deg); } }
+        @keyframes spinSlow { to { transform: rotate(360deg); } }
+        .spin-slow { animation: spinSlow 12s linear infinite; }
+
+        @keyframes scanLine {
+            0%   { top: -10%; }
+            100% { top: 110%; }
+        }
+        .scan-line {
+            position: absolute; left: 0; right: 0; height: 2px;
+            background: linear-gradient(to right, transparent, var(--color-sage-dark), transparent);
+            animation: scanLine 7s linear infinite;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        @keyframes ghostDrift {
+            0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+            50%       { transform: translate(-50%, -50%) translateY(-14px); }
+        }
+        /* Ghost lettering — assinatura do sistema: traço transparente "esculpido" sobre o branco */
+        .ghost-word {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Urbanist', sans-serif;
+            font-weight: 800;
+            font-size: clamp(5rem, 17vw, 15rem);
+            letter-spacing: -0.04em;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(23, 23, 15, 0.065);
+            text-shadow: 0 1px 0 rgba(255,255,255,0.9);
+            white-space: nowrap;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: ghostDrift 12s ease-in-out infinite;
+        }
+        /* Variante "relevo" — emboss em papel, só funciona sobre branco puro (assinatura da edição V3) */
+        .ghost-word-emboss {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(23,23,15,0.05);
+            text-shadow:
+                0 1px 1px rgba(255,255,255,0.95),
+                0 -1px 1px rgba(23,23,15,0.06),
+                0 0 40px rgba(231,201,137,0.15);
+        }
+        .ghost-word-sub {
+            position: absolute; top: 62%; left: 50%;
+            transform: translate(-50%, -50%) rotate(-4deg);
+            font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500;
+            font-size: clamp(2.5rem, 7vw, 6rem);
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(23,23,15,0.045);
+            white-space: nowrap; user-select: none; pointer-events: none; z-index: 0;
+        }
+        .ghost-word-sm {
+            position: absolute; right: 1rem; bottom: -1.4rem;
+            font-weight: 800; font-size: 4.5rem;
+            color: rgba(23,23,15,0.045);
+            user-select: none; pointer-events: none;
+            letter-spacing: -0.02em;
+        }
+
+        /* Decorative glow orbs (reused across every fold) */
+        .orb { position: absolute; border-radius: 9999px; filter: blur(70px); pointer-events: none; z-index: 0; }
+        .orb-gold  { background: radial-gradient(circle, rgba(231,201,137,0.40), transparent 70%); animation: floatY 14s ease-in-out infinite; }
+        .orb-clay  { background: radial-gradient(circle, rgba(156,107,69,0.28), transparent 70%); animation: floatY 18s ease-in-out infinite reverse; }
+
+        /* ================================================
+           MORPHING TEXT (adapted from @magicui/morphing-text)
+        ================================================ */
+        .morph-text-wrap { position: relative; display: inline-block; vertical-align: bottom; }
+        .morph-a, .morph-b { position: absolute; left: 0; top: 0; white-space: nowrap; }
+
+        /* ================================================
+           WORD-SPLIT REVEAL (inspirado no preloader/tagline da Rejouice — classe .word)
+        ================================================ */
+        .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+        .word > span {
+            display: inline-block;
+            transform: translateY(115%);
+            opacity: 0;
+            transition: transform 0.9s var(--ease-out), opacity 0.8s var(--ease-out);
+        }
+        .word.in > span { transform: translateY(0); opacity: 1; }
+
+        /* ================================================
+           KEY-VALUE (manifesto — inspirado na seção "key-value" da Rejouice)
+        ================================================ */
+        .key-value .list { list-style: none; margin: 0; padding: 0; }
+        .key-value .item {
+            display: grid;
+            grid-template-columns: 1px 1fr 1.2fr;
+            gap: 2.5rem;
+            align-items: start;
+            padding: 5rem 2rem;
+        }
+        .key-value .split { background: var(--color-border); height: 100%; min-height: 60px; }
+        .key-value .title h2, .key-value .title h3 {
+            font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+            font-weight: 700; letter-spacing: -0.025em; line-height: 1.1;
+            color: var(--color-ink);
+        }
+        .key-value .content-inner { display: flex; flex-direction: column; gap: 1.75rem; max-width: 34rem; }
+        .key-value .content-inner p { color: var(--color-ink-muted); line-height: 1.75; font-size: 1rem; }
+        @media (max-width: 767px) {
+            .key-value .item { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+            .key-value .split { display: none; }
+        }
+
+        /* ================================================
+           UI ELEMENTS — BOTÕES
+        ================================================ */
+        .btn-beam {
+            position: relative; display: inline-flex;
+            align-items: center; justify-content: center;
+            overflow: hidden; border-radius: 9999px; padding: 1.5px;
+            cursor: pointer;
+        }
+        .btn-beam-border {
+            position: absolute; inset: -1000%;
+            animation: borderRotate 3s linear infinite;
+            background: conic-gradient(from 0deg, transparent 0 300deg, var(--color-sage) 340deg, var(--color-warm-beige) 360deg);
+        }
+        .btn-beam-inner {
+            position: relative; display: flex;
+            align-items: center; gap: 0.5rem;
+            border-radius: 9999px; background: #ffffff;
+            padding: 0.75rem 2rem;
+            font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--color-ink); overflow: hidden; z-index: 10;
+            transition: color 0.3s;
+        }
+        .btn-beam:hover .btn-beam-inner { color: var(--color-sage-dark); }
+        .btn-beam-shimmer {
+            position: absolute; inset: 0;
+            background: linear-gradient(to right, transparent, rgba(138,95,34,0.16), transparent);
+            transform: skewX(-15deg) translateX(-100%);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .btn-beam:hover .btn-beam-shimmer {
+            opacity: 1;
+            transform: skewX(-15deg) translateX(200%);
+            transition: transform 1.5s ease-out;
+        }
+
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            background: var(--color-ink); color: #ffffff;
+            border: none; border-radius: 8px;
+            font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s var(--ease-soft);
+        }
+        .btn-primary:hover {
+            background: var(--color-sage-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(138,95,34,0.22);
+        }
+        .btn-primary:disabled, .btn-primary[disabled] {
+            opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none;
+        }
+
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.75rem 1.75rem; background: transparent;
+            color: var(--color-ink);
+            border: 1.5px solid var(--color-ink); border-radius: 8px;
+            font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s var(--ease-soft);
+            text-decoration: none;
+        }
+        .btn-outline:hover {
+            background: var(--color-ink); color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 0.375rem;
+            padding: 0.5rem 0; background: transparent;
+            color: var(--color-ink-muted);
+            border: none; border-bottom: 1.5px solid var(--color-border);
+            font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-ghost:hover { color: var(--color-sage-dark); border-color: var(--color-sage); }
+
+        .btn-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 2.75rem; height: 2.75rem; border-radius: 9999px;
+            background: #ffffff; border: 1px solid var(--color-border);
+            color: var(--color-ink); font-size: 1.1rem;
+            cursor: pointer; transition: all 0.3s var(--ease-soft);
+        }
+        .btn-icon:hover { background: var(--color-ink); color: #fff; transform: translateY(-2px) rotate(8deg); }
+
+        /* b-arrow — seta dupla que troca no hover (inspirado no CTA da Rejouice) */
+        .b-arrow {
+            position: relative; display: inline-flex; align-items: center; gap: 0.5rem;
+            text-decoration: none; color: var(--color-ink);
+            font-weight: 600; font-size: 0.85rem; cursor: pointer; background: none; border: none;
+        }
+        .b-arrow .b-arrow-icons { position: relative; width: 1em; height: 1em; display: inline-block; flex: none; }
+        .b-arrow .icon {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            transition: transform 0.5s var(--ease-out), opacity 0.4s ease;
+        }
+        .b-arrow .icon-a { transform: translate(0,0); opacity: 1; }
+        .b-arrow .icon-b { transform: translate(-120%,120%); opacity: 0; }
+        .b-arrow:hover .icon-a { transform: translate(120%,-120%); opacity: 0; }
+        .b-arrow:hover .icon-b { transform: translate(0,0); opacity: 1; }
+        .b-arrow.underlined { border-bottom: 1.5px solid var(--color-border); padding-bottom: 0.4rem; }
+        .b-arrow.underlined:hover { border-color: var(--color-sage-dark); color: var(--color-sage-dark); }
+
+        /* Contact-cta — troca de rótulo empilhado no hover (inspirado no CTA "Conheça-nos" da Rejouice) */
+        .contact-cta { position: relative; display: inline-flex; flex-direction: column; text-decoration: none; color: var(--color-ink); cursor: pointer; }
+        .contact-cta__stack { position: relative; display: inline-block; height: 1.4em; overflow: hidden; min-width: 8ch; }
+        .contact-cta__face { display: block; font-weight: 700; transition: transform 0.5s var(--ease-out); }
+        .contact-cta__face--default { transform: translateY(0); }
+        .contact-cta__face--hover { position: absolute; top: 0; left: 0; transform: translateY(100%); color: var(--color-sage-dark); }
+        .contact-cta:hover .contact-cta__face--default { transform: translateY(-100%); }
+        .contact-cta:hover .contact-cta__face--hover { transform: translateY(0); }
+        .contact-cta__bar { display: block; height: 1.5px; background: var(--color-border); margin-top: 0.4rem; position: relative; overflow: hidden; }
+        .contact-cta__bar::after { content: ''; position: absolute; inset: 0; background: var(--color-sage-dark); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-out); }
+        .contact-cta:hover .contact-cta__bar::after { transform: scaleX(1); }
+
+        /* Magnetic buttons handled via JS transform */
+        .btn-magnetic { transition: transform 0.25s var(--ease-soft); }
+
+        /* Inputs */
+        .input-base {
+            width: 100%; padding: 0.875rem 1rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border); border-radius: 8px;
+            font-size: 0.875rem; color: var(--color-ink);
+            transition: all 0.3s;
+            outline: none;
+        }
+        .input-base:focus { border-color: var(--color-sage-dark); box-shadow: 0 0 0 3px rgba(138,95,34,0.15); }
+        .input-error { border-color: var(--color-error); }
+        .input-error:focus { box-shadow: 0 0 0 3px var(--color-error-bg); }
+        .input-success { border-color: var(--color-success); }
+        .input-success:focus { box-shadow: 0 0 0 3px var(--color-success-bg); }
+
+        /* Switch toggle */
+        .switch { position: relative; display: inline-flex; width: 3rem; height: 1.65rem; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .switch-track {
+            position: absolute; inset: 0; background: var(--color-border);
+            border-radius: 9999px; cursor: pointer; transition: background 0.3s var(--ease-soft);
+        }
+        .switch-track::before {
+            content: ''; position: absolute; width: 1.25rem; height: 1.25rem; left: 0.2rem; top: 0.2rem;
+            background: #fff; border-radius: 9999px; transition: transform 0.3s var(--ease-elastic);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .switch input:checked + .switch-track { background: var(--color-sage-dark); }
+        .switch input:checked + .switch-track::before { transform: translateX(1.35rem); }
+
+        /* Badges */
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            padding: 0.3rem 0.85rem; border-radius: 9999px;
+            font-size: 0.7rem; font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .badge-default { background: var(--color-ink); color: #ffffff; }
+        .badge-sage    { background: var(--color-sage); color: var(--color-ink); }
+        .badge-outline { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
+        .badge-glass   {
+            border: 1px solid rgba(23,23,15,0.15);
+            color: var(--color-ink-muted);
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .badge-success { background: var(--color-success-bg); color: var(--color-success); }
+        .badge-error   { background: var(--color-error-bg); color: var(--color-error); }
+        .badge-warning { background: var(--color-warning-bg); color: var(--color-warning); }
+        .badge-info    { background: var(--color-info-bg); color: var(--color-info); }
+
+        /* Cards */
+        .card-base {
+            border: 1px solid var(--color-border);
+            background: var(--color-bg-alt);
+            transition: all 0.3s var(--ease-soft);
+        }
+        .card-base:hover {
+            background: var(--color-surface);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(23,23,15,0.06);
+        }
+
+        .liora-card {
+            position: relative;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+            transition: all 0.3s var(--ease-soft);
+        }
+        .liora-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(23,23,15,0.08);
+        }
+
+        .flashlight-card { position: relative; overflow: hidden; }
+        .flashlight-card::before {
+            content: ""; position: absolute; inset: 0;
+            background: radial-gradient(
+                420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(138, 95, 34, 0.16), transparent 40%
+            );
+            opacity: 0; transition: opacity 0.4s;
+            pointer-events: none; z-index: 2;
+        }
+        .flashlight-card:hover::before { opacity: 1; }
+
+        /* Tilt card (3D mouse-follow) */
+        .tilt-card { transition: transform 0.15s ease-out; transform-style: preserve-3d; will-change: transform; }
+
+        /* Widget cards — inspirado em .widget__wrapper da Rejouice ("A Rejouice em números") */
+        .marquee__container {
+            display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0 0 0.75rem;
+        }
+        .marquee__container.drag { overflow-x: auto; cursor: grab; scrollbar-width: none; }
+        .marquee__container.drag::-webkit-scrollbar { display: none; }
+        .marquee__container.drag:active { cursor: grabbing; }
+        .marquee-item { flex: 0 0 auto; }
+        .widget__wrapper {
+            border-radius: 18px; padding: 1.75rem; min-height: 180px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.4s var(--ease-soft), box-shadow 0.4s var(--ease-soft);
+            position: relative; overflow: hidden;
+        }
+        .widget__wrapper.small  { width: 220px; }
+        .widget__wrapper.medium { width: 300px; }
+        .widget__wrapper.full   { width: 360px; }
+        .widget__wrapper.dark   { background: var(--color-ink); color: #fff; }
+        .widget__wrapper.light  { background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-ink); }
+        .widget__wrapper:hover  { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(23,23,15,0.12); }
+        .widget__wrapper .top__wrapper p { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+        .widget__wrapper .top__wrapper em { font-style: italic; font-weight: 400; opacity: 0.7; font-size: 0.8rem; }
+        .widget__wrapper .bottom__wrapper { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.65; }
+        .widget__wrapper .background { position: absolute; inset: 0; z-index: -1; }
+        .widget__wrapper .background img { width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+        .widget__wrapper.dark .background::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,8,0.2), rgba(11,11,8,0.85)); }
+
+        /* Tooltips */
+        .tooltip-wrapper { position: relative; display: inline-flex; }
+        .tooltip-box {
+            position: absolute; bottom: calc(100% + 8px);
+            left: 50%; transform: translateX(-50%) translateY(4px) scale(0.95);
+            background: var(--color-ink); color: #ffffff;
+            padding: 0.4rem 0.8rem; border-radius: 6px;
+            font-size: 0.75rem; white-space: nowrap;
+            opacity: 0; pointer-events: none;
+            transition: all 0.25s var(--ease-elastic);
+            z-index: 50;
+        }
+        .tooltip-box::after {
+            content: ''; position: absolute; top: 100%;
+            left: 50%; transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: var(--color-ink);
+        }
+        .tooltip-wrapper:hover .tooltip-box { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(11,11,8,0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: all; }
+        .modal-panel {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 2.25rem; max-width: 500px; width: 90%;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s var(--ease-elastic);
+        }
+        .modal-overlay.open .modal-panel { transform: scale(1) translateY(0); }
+
+        /* Accordion */
+        .accordion-item { border-bottom: 1px solid var(--color-border); }
+        .accordion-trigger {
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
+            padding: 1.25rem 0; background: none; border: none; cursor: pointer;
+            text-align: left; color: var(--color-ink); font-weight: 600;
+        }
+        .accordion-trigger iconify-icon { transition: transform 0.4s var(--ease-elastic); }
+        .accordion-item.open .accordion-trigger iconify-icon { transform: rotate(45deg); color: var(--color-sage-dark); }
+        .accordion-panel {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.4s var(--ease-soft), opacity 0.4s;
+            opacity: 0;
+        }
+        .accordion-item.open .accordion-panel { opacity: 1; }
+
+        /* Progress bar */
+        .progress-track { width: 100%; height: 6px; border-radius: 9999px; background: var(--color-border); overflow: hidden; }
+        .progress-fill {
+            height: 100%; border-radius: 9999px;
+            background: linear-gradient(90deg, var(--color-sage-dark), var(--color-sage));
+            width: 0%;
+            transition: width 1.4s var(--ease-out);
+        }
+
+        /* Skeleton loader */
+        @keyframes skeletonShimmer { 0% { background-position: -200px 0; } 100% { background-position: calc(200px + 100%) 0; } }
+        .skeleton {
+            background: linear-gradient(90deg, #ece9e0 25%, #f7f6f1 37%, #ece9e0 63%);
+            background-size: 400px 100%;
+            animation: skeletonShimmer 1.6s ease-in-out infinite;
+            border-radius: 6px;
+        }
+
+        /* Avatar stack */
+        .avatar-stack { display: flex; }
+        .avatar-stack > * { margin-left: -0.7rem; border: 2px solid var(--color-surface); transition: transform 0.3s var(--ease-soft); }
+        .avatar-stack > *:first-child { margin-left: 0; }
+        .avatar-stack:hover > * { transform: translateY(-3px); }
+
+        /* Font utility classes */
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Typography display wrapper */
+        .typo-row {
+            display: grid;
+            grid-template-columns: 150px 1fr 200px;
+            align-items: baseline;
+            border-bottom: 1px solid var(--color-border);
+            padding: 1.75rem 2rem;
+            gap: 1.5rem;
+        }
+        .type-spec { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--color-ink-muted); text-align: left; }
+        .type-spec dt { text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.6; }
+        .type-spec dd { color: var(--color-ink); font-weight: 600; text-align: right; }
+
+        /* Swatches card styling */
+        .color-card {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 195px;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-soft);
+        }
+        .color-card:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(23,23,15,0.08); }
+        .opacity-strip { display: flex; height: 8px; border-radius: 9999px; overflow: hidden; margin-top: 0.5rem; }
+        .opacity-strip > span { flex: 1; }
+
+        /* Full-bleed showcase reveal (inspirado no reveal em clip-path do vídeo full-screen da Rejouice) */
+        .showcase-reveal {
+            clip-path: inset(9% round 28px);
+            transition: clip-path 1.5s var(--ease-out);
+        }
+        .showcase-reveal.in { clip-path: inset(0% round 0px); }
+        .showcase-bg { transform: scale(1.18); transition: transform 2.6s var(--ease-out); }
+        .showcase-reveal.in .showcase-bg { transform: scale(1); }
+
+        /* Toast */
+        #toast {
+            position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 2000;
+            background: var(--color-ink); color: #fff;
+            padding: 0.75rem 1.25rem; border-radius: 9999px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            display: flex; align-items: center; gap: 0.5rem;
+            transform: translateY(1.5rem) scale(0.9); opacity: 0;
+            transition: all 0.35s var(--ease-elastic);
+            pointer-events: none;
+        }
+        #toast.show { transform: translateY(0) scale(1); opacity: 1; }
+    </style>
+</head>
+
+<body class="min-h-screen animated-gradient-bg select-none">
+
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div id="cursor-glow" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"><span id="cursor-ring-label"></span></div>
+    <div id="toast"><iconify-icon icon="solar:check-circle-bold"></iconify-icon><span id="toast-text">Copiado!</span></div>
+
+    <!-- NAV -->
+    <nav class="sticky top-0 z-50 border-b border-brandBorder bg-white transition-all duration-300" id="site-nav">
+        <div class="site-wrap">
+            <div class="flex justify-between items-center px-6 py-4 relative">
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#hero" class="nav-link text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sageDark transition-colors">Hero</a>
+                    <a href="#typography" class="nav-link text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sageDark transition-colors">Tipografia</a>
+                    <a href="#colors" class="nav-link text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sageDark transition-colors">Cores</a>
+                </div>
+
+                <a href="#hero" class="md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center gap-2 text-brandInk group" data-cursor="Início">
+                    <iconify-icon icon="solar:ruler-cross-pen-linear" class="text-xl group-hover:rotate-180 transition-transform duration-1000 text-sageDark" id="logo-icon"></iconify-icon>
+                    <span class="font-extrabold tracking-tighter text-lg">FERNANDO <span class="font-normal text-brandMuted">/ DS · V3</span></span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#components" class="nav-link text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sageDark transition-colors">Componentes</a>
+                    <a href="#iconography" class="nav-link text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sageDark transition-colors">Ícones</a>
+                    <a href="#animations" class="nav-link text-xs font-bold tracking-widest uppercase text-brandInk hover:text-sageDark transition-colors">Animações</a>
+                </div>
+
+                <a href="#components" class="md:hidden text-xs font-bold tracking-widest uppercase text-brandInk">Menu</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="site-wrap shadow-2xl">
+        <div class="grid-guides" aria-hidden="true">
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+        </div>
+
+        <!-- =========================================================
+             SEÇÃO 1 — HERO (DOBRA DE DEMONSTRAÇÃO)
+        ========================================================= -->
+        <section id="hero" class="relative z-10 min-h-screen border-b border-brandBorder overflow-hidden flex flex-col justify-between">
+            <div class="scan-line" aria-hidden="true"></div>
+
+            <!-- Ghost lettering — traço transparente + relevo em papel, assinatura da edição branca -->
+            <span class="ghost-word ghost-word-emboss" id="ghost-main">FERNANDO</span>
+            <span class="ghost-word-sub" id="ghost-sub">branco.</span>
+
+            <!-- Glowing decorative orbs -->
+            <div class="orb orb-gold top-[-8%] right-[-10%] w-[640px] h-[640px]" aria-hidden="true"></div>
+            <div class="orb orb-clay bottom-[-10%] left-[-8%] w-[440px] h-[440px]" aria-hidden="true"></div>
+
+            <div class="flex-1 flex flex-col justify-between p-6 md:p-16 relative z-10">
+                <!-- Top row -->
+                <div class="flex justify-between items-center opacity-0 animate-[heroFadeUp_0.8s_ease-out_0.2s_forwards]">
+                    <span class="font-mono text-[11px] md:text-xs text-brandMuted tracking-widest uppercase">Estúdio Fernando // Design System V3</span>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-sageDark rounded-full live-pulse"></span>
+                        <span class="font-mono text-[11px] md:text-xs text-brandMuted tracking-widest uppercase">Sistema Ativo</span>
+                    </div>
+                </div>
+
+                <!-- Main grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 my-12 items-center">
+
+                    <!-- Left: headline -->
+                    <div class="lg:col-span-7 flex flex-col gap-6">
+                        <div class="opacity-0 animate-[heroFadeUp_0.8s_ease-out_0.4s_forwards]">
+                            <span class="inline-flex items-center gap-2 border border-brandBorder px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider text-brandInk bg-white/70 backdrop-blur-md">
+                                <iconify-icon icon="solar:magic-stick-3-linear" class="text-sageDark"></iconify-icon>
+                                IDENTIDADE ARQUITETÔNICA — EDIÇÃO BRANCA
+                            </span>
+                        </div>
+
+                        <h1 class="font-extrabold tracking-tighter leading-[0.9] text-brandInk opacity-0 animate-[heroFadeUp_0.8s_ease-out_0.6s_forwards]" style="font-size: var(--text-display);">
+                            DESIGN<br />
+                            <span class="morph-text-wrap font-serif italic font-semibold tracking-normal text-[0.95em] text-sageDark" data-words="System|Autoral|Translúcido|Atemporal" data-morph-time="1.1" data-cooldown="2.1"></span>
+                        </h1>
+
+                        <p class="max-w-lg text-base leading-relaxed text-brandMuted" id="hero-tagline" data-split>
+                            A tela é branca de propósito: precisão arquitetônica, materiais quentes — travertino, latão, madeira — e uma monocromia translúcida traduzida em tokens, componentes vivos e micro-interações de alto padrão.
+                        </p>
+
+                        <div class="flex flex-wrap gap-4 items-center mt-4 opacity-0 animate-[heroFadeUp_0.8s_ease-out_1s_forwards]">
+                            <div class="btn-beam btn-magnetic" role="button" tabindex="0" onclick="document.getElementById('components').scrollIntoView({behavior:'smooth'})">
+                                <div class="btn-beam-border"></div>
+                                <div class="btn-beam-inner">
+                                    <div class="btn-beam-shimmer"></div>
+                                    Ver Componentes
+                                    <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+                                </div>
+                            </div>
+                            <a href="#typography" class="btn-outline font-semibold">Tipografia</a>
+                            <a href="#colors" class="b-arrow underlined">
+                                <span class="b-arrow-icons"><span class="icon icon-b">↗</span><span class="icon icon-a">↗</span></span>
+                                <span class="content">Explorar cores</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: hero image showcase (colagem em camadas) -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end opacity-0 animate-[heroFadeUp_0.8s_ease-out_0.9s_forwards] relative">
+                        <!-- Card colada ao fundo, leve rotação, flutua em contratempo -->
+                        <div class="hidden sm:block absolute -left-6 top-10 w-40 rounded-xl overflow-hidden border border-brandBorder shadow-lg rotate-[-6deg] hero-float-soft" style="animation-delay:-3s;">
+                            <img src="../Imagens/img%202.png" alt="Residência com cobertura em telha e madeira — Estúdio Fernando" class="w-full h-full object-cover aspect-[3/4] grayscale-[20%]" />
+                        </div>
+
+                        <div class="hero-float-soft flashlight-card tilt-card border border-brandBorder bg-white/80 backdrop-blur-lg p-5 rounded-2xl w-full max-w-sm shadow-xl relative" id="hero-tilt-card" data-cursor="Ver projeto">
+                            <div class="absolute -top-3 -right-3 badge badge-sage shadow-lg z-10">Projeto Autoral</div>
+
+                            <div class="overflow-hidden rounded-xl aspect-[4/5] w-full bg-brandBorder relative group">
+                                <img src="../Imagens/ft%201%20fernando.jpeg" alt="Fachada residencial de alto padrão em concreto e madeira — Estúdio Fernando" class="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 ease-out" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-brandInk/70 via-brandInk/0 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <span class="font-mono text-[10px] tracking-widest uppercase text-sage/90 block mb-1">Residência AGV · Concreto &amp; Madeira</span>
+                                    <span class="text-sm font-semibold">Fachada Contemporânea</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center text-xs font-mono text-brandMuted mt-4 px-1">
+                                <span>Imagens/ft-1</span>
+                                <span class="text-sageDark font-semibold">Estúdio Fernando</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats row -->
+                <div class="grid grid-cols-3 border-t border-brandBorder pt-8 opacity-0 animate-[heroFadeUp_0.8s_ease-out_1.1s_forwards]">
+                    <div class="p-2 md:p-4 flex flex-col border-r border-brandBorder">
+                        <span class="font-mono text-[10px] md:text-xs text-brandMuted tracking-wider uppercase mb-1">Cores Definidas</span>
+                        <div class="text-2xl md:text-3xl font-extrabold text-brandInk"><span data-count="13">0</span> <span class="text-sm text-sageDark font-normal">Tokens</span></div>
+                    </div>
+                    <div class="p-2 md:p-4 flex flex-col border-r border-brandBorder">
+                        <span class="font-mono text-[10px] md:text-xs text-brandMuted tracking-wider uppercase mb-1">Componentes UI</span>
+                        <div class="text-2xl md:text-3xl font-extrabold text-brandInk"><span data-count="18">0</span> <span class="text-sm text-sageDark font-normal">Funcionais</span></div>
+                    </div>
+                    <div class="p-2 md:p-4 flex flex-col">
+                        <span class="font-mono text-[10px] md:text-xs text-brandMuted tracking-wider uppercase mb-1">Efeitos Ativos</span>
+                        <div class="text-2xl md:text-3xl font-extrabold text-brandInk"><span data-count="20">0</span> <span class="text-sm text-sageDark font-normal">Micro-Anims</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="relative z-10 flex justify-center pb-5 opacity-0 animate-[heroFadeUp_0.8s_ease-out_1.3s_forwards]">
+                <div class="flex flex-col items-center gap-2">
+                    <span class="font-mono text-[9px] text-brandMuted tracking-widest uppercase">Scroll</span>
+                    <div class="w-4 h-7 rounded-full border border-brandInk/20 flex justify-center p-1">
+                        <div class="w-1 h-1.5 bg-sageDark rounded-full animate-[floatY_2.2s_ease-in-out_infinite]"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee strip -->
+        <div class="relative border-b border-brandBorder bg-white/60 overflow-hidden py-3 z-10">
+            <div class="marquee-content whitespace-nowrap text-xs font-mono tracking-widest text-brandMuted uppercase gap-8">
+                <span>• DESIGN SYSTEM FERNANDO V3</span> <span>• EDIÇÃO BRANCA</span> <span>• FONTE SANS: URBANIST</span> <span>• FONTE SERIF: PLAYFAIR DISPLAY</span> <span>• LATÃO (#8A5F22)</span> <span>• TERRACOTA (#9C6B45)</span> <span>• MORPHING TEXT ENGINE</span> <span>• GHOST LETTERING EMBOSS</span> <span>• FLASHLIGHT CARD</span> <span>• B-ARROW HOVER</span>
+                <span>• DESIGN SYSTEM FERNANDO V3</span> <span>• EDIÇÃO BRANCA</span> <span>• FONTE SANS: URBANIST</span> <span>• FONTE SERIF: PLAYFAIR DISPLAY</span> <span>• LATÃO (#8A5F22)</span> <span>• TERRACOTA (#9C6B45)</span> <span>• MORPHING TEXT ENGINE</span> <span>• GHOST LETTERING EMBOSS</span> <span>• FLASHLIGHT CARD</span> <span>• B-ARROW HOVER</span>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             MANIFESTO — key-value (inspirado na Rejouice)
+        ========================================================= -->
+        <section aria-labelledby="manifesto-heading" class="relative z-10 border-b border-brandBorder bg-white overflow-hidden">
+            <h2 id="manifesto-heading" class="sr-only">Manifesto do sistema</h2>
+            <div class="orb orb-gold top-[-20%] left-[40%] w-[420px] h-[420px] opacity-60" aria-hidden="true"></div>
+            <div class="key-value relative z-10">
+                <ul class="list">
+                    <li class="item">
+                        <div class="split"></div>
+                        <div class="title reveal-left">
+                            <h2>Translúcido<br>por princípio.</h2>
+                        </div>
+                        <div class="content reveal delay-100">
+                            <div class="content-inner">
+                                <p>Cada token, cada componente e cada animação deste sistema nasce da mesma ideia herdada da V1: transparência como método — do traço vazado do lettering ao branco puro da tela. Nada aqui é opaco por acaso.</p>
+                                <a href="#typography" class="b-arrow underlined">
+                                    <span class="b-arrow-icons"><span class="icon icon-b">↗</span><span class="icon icon-a">↗</span></span>
+                                    <span class="content">Começar pela tipografia</span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO 2 — TIPOGRAFIA
+        ========================================================= -->
+        <section id="typography" class="relative z-10 border-b border-brandBorder bg-white/40 overflow-hidden">
+            <div class="orb orb-gold top-[10%] right-[-8%] w-[380px] h-[380px]" aria-hidden="true"></div>
+
+            <div class="px-8 py-10 bg-white/70 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 01</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Tipografia</h2>
+                <span class="ghost-word-sm">TYPE</span>
+            </div>
+
+            <!-- Font families & loading strategy -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-8 border-b border-brandBorder bg-white relative">
+                <div class="flex flex-col gap-2 reveal">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Fonte Primária (Sans)</span>
+                    <h3 class="text-xl font-bold text-brandInk">Urbanist / Inter</h3>
+                    <p class="text-xs text-brandMuted">Estética limpa e contemporânea. Corpo de texto, labels de formulário, botões e navegação. Fallback: system-ui, sans-serif.</p>
+                </div>
+                <div class="flex flex-col gap-2 reveal delay-100">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Acento Estilístico (Serif)</span>
+                    <h3 class="text-xl font-serif italic text-sageDark">Playfair Display</h3>
+                    <p class="text-xs text-brandMuted">Acento decorativo em títulos, citações e na palavra de destaque do hero (morphing text). Fallback: Georgia, serif.</p>
+                </div>
+                <div class="flex flex-col gap-2 reveal delay-200">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Monospace (UI / Dados)</span>
+                    <h3 class="text-xl font-mono text-brandInk">JetBrains Mono</h3>
+                    <p class="text-xs text-brandMuted font-mono">Metadados, eyebrows, badges, valores de tokens e specs técnicas. Fallback: ui-monospace, monospace.</p>
+                </div>
+                <div class="md:col-span-3 flex flex-wrap gap-3 items-center pt-2 reveal delay-300">
+                    <span class="badge badge-outline">Google Fonts CDN</span>
+                    <span class="badge badge-outline">display: swap</span>
+                    <span class="badge badge-outline">Sans 300–800 · Serif 400i–600i · Mono 400–700</span>
+                    <span class="badge badge-outline">Fallback: system sans-serif</span>
+                    <span class="text-[11px] font-mono text-brandMuted ml-auto">preconnect + &lt;link&gt; no &lt;head&gt;, sem FOIT (swap)</span>
+                </div>
+            </div>
+
+            <!-- Type scale -->
+            <div class="flex flex-col bg-white relative">
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Display H1</span>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-brandInk tracking-tighter leading-[0.95]">Arquitetura &amp; Design</h1>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>800</dd><dt>Tamanho</dt><dd>clamp(4–7.5rem)</dd><dt>Altura</dt><dd>0.95</dd><dt>Tracking</dt><dd>-0.04em</dd><dt>Transform</dt><dd>none</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H2</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-brandInk tracking-tight leading-tight">Residências minimalistas e calmas</h2>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>700</dd><dt>Tamanho</dt><dd>1.875–2.25rem</dd><dt>Altura</dt><dd>1.1</dd><dt>Tracking</dt><dd>-0.03em</dd><dt>Transform</dt><dd>none</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H3</span>
+                    <h3 class="text-2xl font-semibold text-brandInk tracking-tight leading-snug">Cuidado residencial e estrutura premium</h3>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>600</dd><dt>Tamanho</dt><dd>1.5rem</dd><dt>Altura</dt><dd>1.2</dd><dt>Tracking</dt><dd>-0.02em</dd><dt>Transform</dt><dd>none</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H4</span>
+                    <h4 class="text-xl font-semibold text-brandInk tracking-tight">Explore as soluções e ativos integrados</h4>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>600</dd><dt>Tamanho</dt><dd>1.25rem</dd><dt>Altura</dt><dd>1.3</dd><dt>Tracking</dt><dd>-0.01em</dd><dt>Transform</dt><dd>none</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H5</span>
+                    <h5 class="text-lg font-bold text-brandInk uppercase tracking-wider">Dúvidas frequentes de clientes</h5>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>700</dd><dt>Tamanho</dt><dd>1.125rem</dd><dt>Altura</dt><dd>1.4</dd><dt>Tracking</dt><dd>0.02em</dd><dt>Transform</dt><dd>uppercase</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Heading H6</span>
+                    <h6 class="text-sm font-semibold text-brandInk tracking-wide uppercase text-sageDark">Visão Geral do Processo do Estúdio</h6>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>600</dd><dt>Tamanho</dt><dd>1rem</dd><dt>Altura</dt><dd>1.4</dd><dt>Tracking</dt><dd>0.08em</dd><dt>Transform</dt><dd>uppercase</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Body Large</span>
+                    <p class="text-lg text-brandInk leading-relaxed max-w-2xl">Estilo para parágrafos de introdução ou textos de destaque. Garante leitura fluida em blocos iniciais.</p>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>400</dd><dt>Tamanho</dt><dd>1.125rem</dd><dt>Altura</dt><dd>1.75</dd><dt>Tracking</dt><dd>normal</dd><dt>Transform</dt><dd>none</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Body</span>
+                    <p class="text-base text-brandMuted leading-relaxed max-w-xl">Texto de corpo padrão para descrições de serviços, depoimentos e conteúdo informativo geral.</p>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>400</dd><dt>Tamanho</dt><dd>1rem</dd><dt>Altura</dt><dd>1.65</dd><dt>Tracking</dt><dd>normal</dd><dt>Transform</dt><dd>none</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Body Small</span>
+                    <p class="text-sm text-brandMuted leading-relaxed max-w-lg">Texto secundário para legendas de imagens, detalhes de formulário e instruções de rodapé.</p>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>400</dd><dt>Tamanho</dt><dd>0.875rem</dd><dt>Altura</dt><dd>1.6</dd><dt>Tracking</dt><dd>normal</dd><dt>Transform</dt><dd>none</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Eyebrow / Caption</span>
+                    <span class="font-mono text-xs text-brandMuted tracking-widest uppercase">LABEL MONO — SISTEMA V3</span>
+                    <dl class="type-spec"><dt>Família</dt><dd>JetBrains Mono</dd><dt>Peso</dt><dd>500</dd><dt>Tamanho</dt><dd>0.75rem</dd><dt>Altura</dt><dd>1.4</dd><dt>Tracking</dt><dd>0.08em</dd><dt>Transform</dt><dd>uppercase</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Label (Form)</span>
+                    <label class="text-xs font-bold text-brandInk">Nome completo</label>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>700</dd><dt>Tamanho</dt><dd>0.75rem</dd><dt>Altura</dt><dd>1.3</dd><dt>Tracking</dt><dd>0.01em</dd><dt>Transform</dt><dd>none</dd></dl>
+                </div>
+                <div class="typo-row reveal">
+                    <span class="font-mono text-xs text-brandMuted uppercase">Helper Text</span>
+                    <span class="text-xs text-brandMuted">Texto auxiliar de baixa hierarquia, notas de rodapé e helper text de formulários.</span>
+                    <dl class="type-spec"><dt>Família</dt><dd>Urbanist</dd><dt>Peso</dt><dd>400</dd><dt>Tamanho</dt><dd>0.75rem</dd><dt>Altura</dt><dd>1.5</dd><dt>Tracking</dt><dd>normal</dd><dt>Transform</dt><dd>none</dd></dl>
+                </div>
+            </div>
+
+            <!-- Sandbox -->
+            <div class="p-8 border-t border-brandBorder bg-brandBg2/60 flex flex-col gap-6 relative">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase">Sandbox Tipográfico (ajuste em tempo real)</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-4 flex flex-col gap-4 bg-white p-6 border border-brandBorder rounded-xl shadow-sm">
+                        <div>
+                            <label class="text-xs font-bold text-brandInk flex justify-between">Tamanho da Fonte <span id="val-size" class="font-mono text-sageDark">32px</span></label>
+                            <input type="range" id="slide-size" min="16" max="96" value="32" class="w-full accent-sageDark mt-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-brandInk flex justify-between">Peso da Fonte <span id="val-weight" class="font-mono text-sageDark">600</span></label>
+                            <input type="range" id="slide-weight" min="300" max="800" step="100" value="600" class="w-full accent-sageDark mt-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-brandInk flex justify-between">Altura da Linha <span id="val-height" class="font-mono text-sageDark">1.2</span></label>
+                            <input type="range" id="slide-height" min="0.8" max="2.0" step="0.05" value="1.2" class="w-full accent-sageDark mt-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-brandInk flex justify-between">Espaçamento <span id="val-spacing" class="font-mono text-sageDark">-0.02em</span></label>
+                            <input type="range" id="slide-spacing" min="-0.08" max="0.20" step="0.01" value="-0.02" class="w-full accent-sageDark mt-2">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-brandInk">Estilo da Fonte</label>
+                            <select id="select-font" class="w-full border border-brandBorder p-2 rounded mt-2 text-xs focus:outline-none focus:border-sageDark bg-white">
+                                <option value="Urbanist">Urbanist (Sans-Serif)</option>
+                                <option value="Playfair Display">Playfair Display (Serif)</option>
+                                <option value="JetBrains Mono">JetBrains Mono (Monospace)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 bg-white border border-brandBorder rounded-xl p-8 min-h-[260px] flex items-center justify-center relative shadow-sm">
+                        <div class="absolute top-3 left-4 font-mono text-[10px] text-brandMuted uppercase">Output Sandbox</div>
+                        <div id="sandbox-output" class="text-brandInk text-center focus:outline-none" style="font-family:'Urbanist'; font-size:32px; font-weight:600; line-height:1.2; letter-spacing:-0.02em;">
+                            Escreva aqui para testar a legibilidade do sistema Fernando.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO 3 — CORES
+        ========================================================= -->
+        <section id="colors" class="relative z-10 border-b border-brandBorder bg-white/40 overflow-hidden">
+            <div class="orb orb-clay bottom-[5%] left-[-8%] w-[400px] h-[400px]" aria-hidden="true"></div>
+
+            <div class="px-8 py-10 bg-white/70 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 02</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Cores &amp; Superfícies</h2>
+                <span class="ghost-word-sm">COLOR</span>
+            </div>
+
+            <!-- Semantic legend -->
+            <div class="p-8 border-b border-brandBorder bg-white flex flex-wrap gap-3">
+                <span class="badge badge-default">Primary — Ink</span>
+                <span class="badge" style="background:var(--color-warm-beige); color:#fff;">Secondary — Terracota</span>
+                <span class="badge badge-sage">Accent — Latão</span>
+                <span class="badge badge-outline">Neutral — Canvas/Surface</span>
+                <span class="badge badge-success">Feedback — Success</span>
+                <span class="badge badge-error">Feedback — Error</span>
+                <span class="badge badge-warning">Feedback — Warning</span>
+                <span class="badge badge-info">Feedback — Info</span>
+                <span class="badge" style="background:var(--color-deep); color:#fff;">Decorative — Deep</span>
+            </div>
+
+            <!-- Color grid -->
+            <div class="p-8">
+                <p class="text-xs text-brandMuted mb-6 font-mono">Dica: clique em qualquer card de cor para copiar o valor Hexadecimal.</p>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="color-card rounded-xl border border-brandBorder reveal bg-white" onclick="copyColor('#FFFFFF')">
+                        <div><span class="badge badge-outline mb-2">Neutral</span><div class="font-bold text-brandInk text-sm">Canvas / Branco Base</div></div>
+                        <div class="font-mono text-[11px] text-brandMuted mt-1">#FFFFFF · RGB(255,255,255) · HSL(0,0%,100%)<br>Opacidade: 100 / 70 / 40%<br>Gradiente: Canvas → Surface<br>AAA c/ Ink</div>
+                        <div class="opacity-strip"><span style="background:rgba(23,23,15,1)"></span><span style="background:rgba(23,23,15,.7)"></span><span style="background:rgba(23,23,15,.4)"></span><span style="background:rgba(23,23,15,.15)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#F7F6F1;" onclick="copyColor('#F7F6F1')">
+                        <div><span class="badge badge-outline mb-2">Neutral</span><div class="font-bold text-brandInk text-sm">Superfície Alt</div></div>
+                        <div class="font-mono text-[11px] text-brandMuted mt-1">#F7F6F1 · RGB(247,246,241) · HSL(60,20%,96%)<br>Opacidade: 100 / 60 / 30%<br>Gradiente: Canvas → Surface<br>AAA c/ Ink</div>
+                        <div class="opacity-strip"><span style="background:rgba(247,246,241,1)"></span><span style="background:rgba(247,246,241,.6)"></span><span style="background:rgba(247,246,241,.3)"></span><span style="background:rgba(247,246,241,.1)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#17170F;" onclick="copyColor('#17170F')">
+                        <div><span class="badge badge-glass mb-2" style="color:#fff;border-color:rgba(255,255,255,.25)">Primary</span><div class="font-bold text-white text-sm">Ink</div></div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#17170F · RGB(23,23,15) · HSL(60,21%,7%)<br>Opacidade: 100 / 70 / 40%<br>Gradiente: Ink → Terracota<br>AAA (~18.7:1) c/ branco</div>
+                        <div class="opacity-strip"><span style="background:rgba(255,255,255,1)"></span><span style="background:rgba(255,255,255,.5)"></span><span style="background:rgba(255,255,255,.2)"></span><span style="background:rgba(255,255,255,.08)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#736F63;" onclick="copyColor('#736F63')">
+                        <div><span class="badge badge-glass mb-2" style="color:#fff;border-color:rgba(255,255,255,.25)">Neutral</span><div class="font-bold text-white text-sm">Muted</div></div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#736F63 · RGB(115,111,99) · HSL(35,7%,42%)<br>Opacidade: 100 / 60 / 30%<br>Gradiente: —<br>AA (~5.0:1) c/ branco</div>
+                        <div class="opacity-strip"><span style="background:rgba(255,255,255,1)"></span><span style="background:rgba(255,255,255,.5)"></span><span style="background:rgba(255,255,255,.2)"></span><span style="background:rgba(255,255,255,.08)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#E7C989;" onclick="copyColor('#E7C989')">
+                        <div><span class="badge badge-glass mb-2">Accent</span><div class="font-bold text-brandInk text-sm">Latão Claro</div></div>
+                        <div class="font-mono text-[11px] text-brandMuted mt-1">#E7C989 · RGB(231,201,137) · HSL(38,60%,72%)<br>Opacidade: 100 / 40 / 15%<br>Gradiente: Latão → Latão Ink<br>Apenas decorativo</div>
+                        <div class="opacity-strip"><span style="background:rgba(23,23,15,1)"></span><span style="background:rgba(23,23,15,.4)"></span><span style="background:rgba(23,23,15,.15)"></span><span style="background:rgba(23,23,15,.06)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#8A5F22;" onclick="copyColor('#8A5F22')">
+                        <div><span class="badge badge-glass mb-2" style="color:#fff;border-color:rgba(255,255,255,.25)">Accent</span><div class="font-bold text-white text-sm">Latão Ink</div></div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#8A5F22 · RGB(138,95,34) · HSL(33,60%,34%)<br>Opacidade: 100 / 60 / 25%<br>Gradiente: Latão → Latão Ink<br>AA (~5.6:1) c/ branco</div>
+                        <div class="opacity-strip"><span style="background:rgba(255,255,255,1)"></span><span style="background:rgba(255,255,255,.5)"></span><span style="background:rgba(255,255,255,.2)"></span><span style="background:rgba(255,255,255,.08)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#9C6B45;" onclick="copyColor('#9C6B45')">
+                        <div><span class="badge badge-glass mb-2" style="color:#fff;border-color:rgba(255,255,255,.25)">Secondary</span><div class="font-bold text-white text-sm">Terracota</div></div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#9C6B45 · RGB(156,107,69) · HSL(26,39%,44%)<br>Opacidade: 100 / 60 / 25%<br>Gradiente: Ink → Terracota<br>AA (~4.6:1) c/ branco</div>
+                        <div class="opacity-strip"><span style="background:rgba(255,255,255,1)"></span><span style="background:rgba(255,255,255,.5)"></span><span style="background:rgba(255,255,255,.2)"></span><span style="background:rgba(255,255,255,.08)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#0B0B08;" onclick="copyColor('#0B0B08')">
+                        <div><span class="badge badge-glass mb-2" style="color:#fff;border-color:rgba(255,255,255,.25)">Decorative</span><div class="font-bold text-white text-sm">Deep</div></div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#0B0B08 · RGB(11,11,8) · HSL(40,16%,4%)<br>Opacidade: 100 / 80 / 40%<br>Gradiente: Deep → Deep Alt<br>AAA c/ branco</div>
+                        <div class="opacity-strip"><span style="background:rgba(255,255,255,1)"></span><span style="background:rgba(255,255,255,.5)"></span><span style="background:rgba(255,255,255,.2)"></span><span style="background:rgba(255,255,255,.08)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#2F7A52;" onclick="copyColor('#2F7A52')">
+                        <div><span class="badge badge-glass mb-2" style="color:#fff;border-color:rgba(255,255,255,.25)">Feedback</span><div class="font-bold text-white text-sm">Success</div></div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#2F7A52 · RGB(47,122,82) · HSL(146,44%,33%)<br>Fundo: rgba(47,122,82,.08)<br>Gradiente: —<br>AA c/ branco</div>
+                        <div class="opacity-strip"><span style="background:rgba(255,255,255,1)"></span><span style="background:rgba(255,255,255,.5)"></span><span style="background:rgba(255,255,255,.2)"></span><span style="background:rgba(255,255,255,.08)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#C1402C;" onclick="copyColor('#C1402C')">
+                        <div><span class="badge badge-glass mb-2" style="color:#fff;border-color:rgba(255,255,255,.25)">Feedback</span><div class="font-bold text-white text-sm">Error</div></div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#C1402C · RGB(193,64,44) · HSL(8,63%,46%)<br>Fundo: rgba(193,64,44,.08)<br>Gradiente: —<br>AA c/ branco</div>
+                        <div class="opacity-strip"><span style="background:rgba(255,255,255,1)"></span><span style="background:rgba(255,255,255,.5)"></span><span style="background:rgba(255,255,255,.2)"></span><span style="background:rgba(255,255,255,.08)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#A6720F;" onclick="copyColor('#A6720F')">
+                        <div><span class="badge badge-glass mb-2" style="color:#fff;border-color:rgba(255,255,255,.25)">Feedback</span><div class="font-bold text-white text-sm">Warning</div></div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#A6720F · RGB(166,114,15) · HSL(39,84%,35%)<br>Fundo: rgba(166,114,15,.08)<br>Gradiente: —<br>AA c/ branco</div>
+                        <div class="opacity-strip"><span style="background:rgba(255,255,255,1)"></span><span style="background:rgba(255,255,255,.5)"></span><span style="background:rgba(255,255,255,.2)"></span><span style="background:rgba(255,255,255,.08)"></span></div>
+                    </div>
+                    <div class="color-card rounded-xl border border-brandBorder reveal" style="background:#2B5F9E;" onclick="copyColor('#2B5F9E')">
+                        <div><span class="badge badge-glass mb-2" style="color:#fff;border-color:rgba(255,255,255,.25)">Feedback</span><div class="font-bold text-white text-sm">Info</div></div>
+                        <div class="font-mono text-[11px] text-white/70 mt-1">#2B5F9E · RGB(43,95,158) · HSL(211,57%,39%)<br>Fundo: rgba(43,95,158,.08)<br>Gradiente: —<br>AA c/ branco</div>
+                        <div class="opacity-strip"><span style="background:rgba(255,255,255,1)"></span><span style="background:rgba(255,255,255,.5)"></span><span style="background:rgba(255,255,255,.2)"></span><span style="background:rgba(255,255,255,.08)"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Usage rules -->
+            <div class="p-8 border-t border-brandBorder bg-white overflow-x-auto">
+                <span class="font-mono text-xs text-brandMuted tracking-wider uppercase block mb-4">Regras de Uso Contextual</span>
+                <table class="w-full text-xs border-collapse min-w-[760px]">
+                    <thead>
+                        <tr class="text-left text-brandMuted font-mono uppercase text-[10px] tracking-wider border-b border-brandBorder">
+                            <th class="py-3 pr-4">Papel</th><th class="py-3 pr-4">Texto</th><th class="py-3 pr-4">Fundo</th><th class="py-3 pr-4">Borda</th><th class="py-3 pr-4">Hover</th><th class="py-3 pr-4">Active</th><th class="py-3">Disabled</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-brandInk">
+                        <tr class="border-b border-brandBorder/70"><td class="py-3 pr-4 font-bold">Primary</td><td class="py-3 pr-4 text-brandMuted">Texto principal sobre branco</td><td class="py-3 pr-4 text-brandMuted">CTAs sólidos, header</td><td class="py-3 pr-4 text-brandMuted">Dividers fortes</td><td class="py-3 pr-4 text-brandMuted">Vira latão-ink + eleva</td><td class="py-3 pr-4 text-brandMuted">scale(.98)</td><td class="py-3 text-brandMuted">opacity 40%</td></tr>
+                        <tr class="border-b border-brandBorder/70"><td class="py-3 pr-4 font-bold">Secondary</td><td class="py-3 pr-4 text-brandMuted">Legendas sofisticadas</td><td class="py-3 pr-4 text-brandMuted">Seções alternativas</td><td class="py-3 pr-4 text-brandMuted">Bordas decorativas</td><td class="py-3 pr-4 text-brandMuted">+10% claro</td><td class="py-3 pr-4 text-brandMuted">-10% escuro</td><td class="py-3 text-brandMuted">opacity 35%</td></tr>
+                        <tr class="border-b border-brandBorder/70"><td class="py-3 pr-4 font-bold">Accent</td><td class="py-3 pr-4 text-brandMuted">Links / ícones ativos</td><td class="py-3 pr-4 text-brandMuted">Badges, status live</td><td class="py-3 pr-4 text-brandMuted">Foco de inputs (glow)</td><td class="py-3 pr-4 text-brandMuted">Shimmer + brighten</td><td class="py-3 pr-4 text-brandMuted">scale(.97)</td><td class="py-3 text-brandMuted">desaturado 50%</td></tr>
+                        <tr class="border-b border-brandBorder/70"><td class="py-3 pr-4 font-bold">Neutral</td><td class="py-3 pr-4 text-brandMuted">Corpo (muted)</td><td class="py-3 pr-4 text-brandMuted">Página / cards</td><td class="py-3 pr-4 text-brandMuted">Grid-guides, dividers</td><td class="py-3 pr-4 text-brandMuted">Canvas → Surface</td><td class="py-3 pr-4 text-brandMuted">—</td><td class="py-3 text-brandMuted">opacity 50%</td></tr>
+                        <tr class="border-b border-brandBorder/70"><td class="py-3 pr-4 font-bold">Feedback</td><td class="py-3 pr-4 text-brandMuted">Mensagens de validação</td><td class="py-3 pr-4 text-brandMuted">Alerts, toasts</td><td class="py-3 pr-4 text-brandMuted">Inputs de validação</td><td class="py-3 pr-4 text-brandMuted">Escurece 10%</td><td class="py-3 pr-4 text-brandMuted">—</td><td class="py-3 text-brandMuted">opacity 40%</td></tr>
+                        <tr><td class="py-3 pr-4 font-bold">Decorative</td><td class="py-3 pr-4 text-brandMuted">Texto sobre fundo escuro</td><td class="py-3 pr-4 text-brandMuted">Footer, CTA final</td><td class="py-3 pr-4 text-brandMuted">—</td><td class="py-3 pr-4 text-brandMuted">—</td><td class="py-3 pr-4 text-brandMuted">—</td><td class="py-3 text-brandMuted">—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Opacity -->
+            <div class="p-8 border-t border-brandBorder bg-white/90">
+                <span class="font-mono text-xs text-brandMuted tracking-wider uppercase block mb-4">Escala de Opacidades (Ink #17170F)</span>
+                <div class="grid grid-cols-2 md:grid-cols-7 gap-2">
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-white" style="background:rgba(23,23,15,1.0)">100%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(23,23,15,0.8)">80%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(23,23,15,0.6)">60%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(23,23,15,0.4)">40%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(23,23,15,0.2)">20%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(23,23,15,0.1)">10%</div>
+                    <div class="h-14 rounded-lg flex items-center justify-center font-mono text-[11px] text-brandInk border border-brandBorder" style="background:rgba(23,23,15,0.04)">4%</div>
+                </div>
+            </div>
+
+            <!-- Gradients -->
+            <div class="p-8 border-t border-brandBorder bg-white/70">
+                <span class="font-mono text-xs text-brandMuted tracking-wider uppercase block mb-4">Gradientes do Sistema</span>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="reveal">
+                        <div class="h-20 rounded-xl mb-2" style="background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-warm-beige) 100%);"></div>
+                        <span class="font-mono text-[11px] text-brandMuted block">Ink → Terracota (Escuro Principal)</span>
+                    </div>
+                    <div class="reveal delay-100">
+                        <div class="h-20 rounded-xl border border-brandBorder mb-2" style="background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-surface) 100%);"></div>
+                        <span class="font-mono text-[11px] text-brandMuted block">Canvas → Surface (Neutro)</span>
+                    </div>
+                    <div class="reveal delay-200">
+                        <div class="h-20 rounded-xl mb-2" style="background: linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%);"></div>
+                        <span class="font-mono text-[11px] text-brandMuted block">Latão Claro → Latão Ink (Orgânico)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SHOWCASE FULL-BLEED — reveal em clip-path ao rolar
+             (inspirado no vídeo full-screen da Rejouice)
+        ========================================================= -->
+        <section class="relative z-10 border-b border-brandBorder bg-white py-10 md:py-16 px-4 md:px-8 overflow-hidden" aria-label="Showcase de projeto full-bleed">
+            <div class="showcase-reveal relative w-full h-[62vh] min-h-[380px] rounded-[28px] overflow-hidden bg-brandInk" id="showcase-reveal">
+                <img src="arquitetura%20/assets/images/c6c67a89-6280-428d-8244-e5c291_f59e691fc071.webp" alt="Residência esculpida em concreto à beira de um lago — estudo de volumetria orgânica" class="showcase-bg absolute inset-0 w-full h-full object-cover" id="showcase-bg" />
+                <div class="absolute inset-0 bg-gradient-to-t from-brandInk/80 via-brandInk/10 to-brandInk/30"></div>
+                <div class="relative z-10 h-full flex flex-col justify-between p-8 md:p-14 text-white">
+                    <span class="font-mono text-[11px] tracking-widest uppercase text-sage/90">Seção Full-Bleed / Anatomia de Seção</span>
+                    <div class="max-w-2xl">
+                        <p class="font-serif italic text-3xl md:text-5xl leading-tight" data-split>Onde a arquitetura encontra a luz.</p>
+                        <a href="#components" class="b-arrow mt-6 text-white">
+                            <span class="b-arrow-icons"><span class="icon icon-b">↗</span><span class="icon icon-a">↗</span></span>
+                            <span class="content">Ver anatomia de componentes</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO 4 — COMPONENTES
+        ========================================================= -->
+        <section id="components" class="relative z-10 border-b border-brandBorder bg-white/40 overflow-hidden">
+            <div class="orb orb-gold top-[30%] right-[-10%] w-[420px] h-[420px]" aria-hidden="true"></div>
+
+            <div class="px-8 py-10 bg-white/70 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 03</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Componentes Interativos</h2>
+                <span class="ghost-word-sm">COMP</span>
+            </div>
+
+            <!-- Buttons -->
+            <div class="p-8 border-b border-brandBorder bg-white">
+                <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Botões &amp; Ações</h3>
+                <div class="flex flex-wrap gap-6 items-center">
+                    <div class="flex flex-col gap-2 items-center">
+                        <div class="btn-beam btn-magnetic" role="button">
+                            <div class="btn-beam-border"></div>
+                            <div class="btn-beam-inner"><div class="btn-beam-shimmer"></div>Explorar Estúdio<iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon></div>
+                        </div>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-beam (borda giratória + shimmer, magnético)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 items-center">
+                        <button class="btn-primary">Ação Principal<iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon></button>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-primary (preenchido)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 items-center">
+                        <button class="btn-outline">Ação Secundária</button>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-outline (borda sólida)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 items-center">
+                        <button class="btn-ghost">Link de Texto<iconify-icon icon="solar:arrow-right-up-linear" class="text-sm"></iconify-icon></button>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-ghost (sem borda)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 items-center">
+                        <button class="btn-icon"><iconify-icon icon="solar:home-2-linear"></iconify-icon></button>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-icon (circular)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 items-center">
+                        <a href="#" class="b-arrow underlined"><span class="b-arrow-icons"><span class="icon icon-b">↗</span><span class="icon icon-a">↗</span></span><span class="content">Ver mais</span></a>
+                        <span class="font-mono text-[10px] text-brandMuted">.b-arrow (seta dupla, troca no hover)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 items-center">
+                        <a href="#" class="contact-cta"><span class="contact-cta__stack"><span class="contact-cta__face contact-cta__face--default">Conheça-nos</span><span class="contact-cta__face contact-cta__face--hover">Sobre nós</span></span><span class="contact-cta__bar"></span></a>
+                        <span class="font-mono text-[10px] text-brandMuted">.contact-cta (troca de rótulo empilhado)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 items-center">
+                        <button class="btn-primary" disabled>Indisponível</button>
+                        <span class="font-mono text-[10px] text-brandMuted">.btn-primary[disabled]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inputs -->
+            <div class="p-8 border-b border-brandBorder bg-white/90">
+                <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Campos de Entrada &amp; Validação</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div>
+                        <label class="block text-xs font-bold text-brandMuted mb-2">Campo Padrão</label>
+                        <input type="text" class="input-base" placeholder="Seu nome..." />
+                        <span class="font-mono text-[10px] text-brandMuted mt-1 block">Estado padrão/inicial</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-brandMuted mb-2">Estado de Erro</label>
+                        <input type="text" class="input-base input-error" value="Valor incorreto" />
+                        <span class="font-mono text-[10px] mt-1 block" style="color:var(--color-error)">E-mail inválido</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-brandMuted mb-2">Estado de Sucesso</label>
+                        <input type="text" class="input-base input-success" value="Sucesso na validação" />
+                        <span class="font-mono text-[10px] mt-1 block" style="color:var(--color-success)">E-mail válido</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                    <div>
+                        <label class="block text-xs font-bold text-brandMuted mb-2">Textarea</label>
+                        <textarea class="input-base" rows="3" placeholder="Mensagem..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-brandMuted mb-2">Select</label>
+                        <select class="input-base"><option>Residencial</option><option>Comercial</option><option>Interiores</option></select>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <label class="flex items-center gap-2 text-xs text-brandInk font-semibold cursor-pointer">
+                            <span class="switch"><input type="checkbox" checked /><span class="switch-track"></span></span>
+                            Notificações
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards -->
+            <div class="p-8 border-b border-brandBorder bg-white">
+                <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Cartões (Premium Cards System)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="card-base rounded-xl overflow-hidden reveal">
+                        <div class="relative overflow-hidden aspect-video bg-brandBorder">
+                            <img src="arquitetura%20/assets/images/1ba198c4-eafe-4d01-8017-635376_d7185e465adc.webp" alt="Fachada em travertino e mármore negro" class="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-105 transition-all duration-700" />
+                        </div>
+                        <div class="p-6">
+                            <span class="font-mono text-[10px] text-sageDark font-bold uppercase tracking-wider block mb-1">Fernando Studio</span>
+                            <h4 class="text-lg font-bold text-brandInk mb-2">Arquitetura Minimalista</h4>
+                            <p class="text-xs text-brandMuted">Card retangular clássico com transição de cor (grayscale → cor) e zoom suave na imagem.</p>
+                        </div>
+                    </div>
+
+                    <div class="liora-card p-6 reveal delay-100 flex flex-col justify-between min-h-[250px]">
+                        <div>
+                            <div class="flex justify-between items-center mb-6">
+                                <span class="font-mono text-[10px] text-brandMuted">CATEGORIA 02</span>
+                                <span class="w-3 h-3 bg-sageDark rounded-full"></span>
+                            </div>
+                            <h4 class="text-lg font-bold text-brandInk mb-2">Chanfro Premium</h4>
+                            <p class="text-xs text-brandMuted">Estética poligonal usando CSS <code class="font-mono">clip-path</code> na quina inferior direita.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-xs font-bold text-brandInk uppercase tracking-wider">Ver Mais</span>
+                            <iconify-icon icon="solar:arrow-right-up-linear" class="text-sageDark text-base"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <div class="flashlight-card border border-brandBorder rounded-xl overflow-hidden reveal delay-200 relative min-h-[250px] flex flex-col justify-end" style="background-image:url('arquitetura%20/assets/images/b28eb2bd-1d0c-426c-b984-b9828c_675b00b88086.webp'); background-size:cover; background-position:center;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brandInk/85 via-brandInk/40 to-transparent"></div>
+                        <div class="relative z-10 p-6 text-white">
+                            <div class="w-10 h-10 rounded-lg bg-white/15 backdrop-blur flex items-center justify-center text-sage text-xl mb-4">
+                                <iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon>
+                            </div>
+                            <h4 class="text-lg font-bold mb-2">Flashlight Card</h4>
+                            <p class="text-xs text-white/70">Passe o mouse: um brilho radial de latão segue precisamente o cursor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Widget drag-marquee (inspirado em "A Rejouice em números") -->
+                <h4 class="font-mono text-[11px] text-brandMuted uppercase tracking-widest mb-4">Widget Cards — Marquee Arrastável (GSAP Draggable + Inertia)</h4>
+                <ul class="marquee__container drag" id="widget-marquee">
+                    <li class="marquee-item">
+                        <div class="widget__wrapper full dark">
+                            <div class="top__wrapper"><p>13 tokens de cor<br><em>hex · rgb · hsl · opacidade</em></p></div>
+                            <div class="bottom__wrapper">Fundações / Cores</div>
+                        </div>
+                    </li>
+                    <li class="marquee-item">
+                        <div class="widget__wrapper small light">
+                            <div class="top__wrapper"><p>100% AA<br><em>nos pares texto/fundo primários</em></p></div>
+                            <div class="bottom__wrapper">Acessibilidade</div>
+                        </div>
+                    </li>
+                    <li class="marquee-item">
+                        <div class="widget__wrapper medium dark">
+                            <div class="top__wrapper"><p>20 micro-interações<br><em>reveal · beam · morph · flashlight</em></p></div>
+                            <div class="bottom__wrapper">Movimento</div>
+                        </div>
+                    </li>
+                    <li class="marquee-item">
+                        <div class="widget__wrapper full dark">
+                            <div class="background"><img src="arquitetura%20/assets/images/ab939642-9744-4d1b-9924-388870_78e1b50afa85.webp" alt="" /></div>
+                            <div class="top__wrapper"><p>Referência material<br><em>arquitetura residencial de alto padrão</em></p></div>
+                            <div class="bottom__wrapper">Estúdio Fernando</div>
+                        </div>
+                    </li>
+                    <li class="marquee-item">
+                        <div class="widget__wrapper small light">
+                            <div class="top__wrapper"><p>3 famílias<br><em>Urbanist · Playfair · JetBrains Mono</em></p></div>
+                            <div class="bottom__wrapper">Tipografia</div>
+                        </div>
+                    </li>
+                    <li class="marquee-item">
+                        <div class="widget__wrapper medium light">
+                            <div class="top__wrapper"><p>6 seções documentadas<br><em>hero → animações</em></p></div>
+                            <div class="bottom__wrapper">Estrutura</div>
+                        </div>
+                    </li>
+                </ul>
+                <span class="font-mono text-[10px] text-brandMuted mt-2 block">.marquee__container.drag + .widget__wrapper (arraste horizontalmente com inércia)</span>
+            </div>
+
+            <!-- Navbars & Sections anatomy -->
+            <div class="grid grid-cols-1 md:grid-cols-2 border-b border-brandBorder bg-white/80">
+                <div class="p-8 border-b md:border-b-0 md:border-r border-brandBorder">
+                    <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-4">Navbar — Anatomia</h3>
+                    <div class="border border-brandBorder rounded-lg overflow-hidden mb-4">
+                        <div class="flex justify-between items-center px-4 py-3 bg-white text-[10px] font-bold uppercase tracking-widest text-brandInk">
+                            <span>Links</span><span class="flex items-center gap-1"><iconify-icon icon="solar:ruler-cross-pen-linear" class="text-sageDark"></iconify-icon> Logo</span><span>CTA</span>
+                        </div>
+                    </div>
+                    <ul class="text-xs text-brandMuted space-y-1.5 font-mono">
+                        <li>• position: sticky; top: 0; z-50</li>
+                        <li>• altura 72px → 56px ao rolar (scroll &gt; 40px)</li>
+                        <li>• backdrop-filter: blur(16px) + branco translúcido</li>
+                        <li>• logo centralizado em desktop, à esquerda no mobile</li>
+                    </ul>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-4">Section Header — Anatomia</h3>
+                    <div class="border border-brandBorder rounded-lg p-4 mb-4 relative overflow-hidden bg-white">
+                        <span class="font-mono text-[9px] text-brandMuted tracking-widest uppercase block mb-1">Foundations / 0X</span>
+                        <h4 class="text-lg font-bold text-brandInk">Título da Seção</h4>
+                        <span class="absolute right-2 bottom-[-0.6rem] font-extrabold text-4xl text-brandInk/5">GHOST</span>
+                    </div>
+                    <ul class="text-xs text-brandMuted space-y-1.5 font-mono">
+                        <li>• eyebrow mono + h2 + ghost-word (marca d'água tipográfica)</li>
+                        <li>• orbs decorativos com blur(70px) e flutuação lenta nos cantos</li>
+                        <li>• showcase full-bleed com clip-path reveal ao rolar (ver acima ↑)</li>
+                        <li>• grid-guides compartilhado com o site inteiro</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="p-8 border-b border-brandBorder bg-white/70">
+                <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-4">Modal (Overlay com Backdrop Blur)</h3>
+                <button class="btn-primary" onclick="openModal('demo-modal')">Abrir Janela Modal<iconify-icon icon="solar:window-frame-linear" class="text-base"></iconify-icon></button>
+
+                <div class="modal-overlay" id="demo-modal" onclick="closeModalOnOverlay(event, 'demo-modal')">
+                    <div class="modal-panel shadow-2xl">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-brandInk">Modal de Confirmação</h3>
+                                <p class="text-xs text-brandMuted mt-1">Efeito elástico de entrada com blur no fundo.</p>
+                            </div>
+                            <button class="text-brandMuted hover:text-brandInk text-2xl transition-colors" onclick="closeModal('demo-modal')"><iconify-icon icon="solar:close-circle-linear"></iconify-icon></button>
+                        </div>
+                        <p class="text-sm text-brandMuted leading-relaxed mb-6">Este modal usa <code class="font-mono">backdrop-filter</code> nativo e uma transição elástica (<code class="font-mono">--ease-elastic</code>) que expande a partir do centro.</p>
+                        <div class="flex justify-end gap-3">
+                            <button class="btn-outline text-xs py-2 px-4" onclick="closeModal('demo-modal')">Cancelar</button>
+                            <button class="btn-primary text-xs py-2 px-4" onclick="closeModal('demo-modal')">Confirmar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges & tooltips -->
+            <div class="p-8 border-b border-brandBorder bg-white">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Badges</h3>
+                        <div class="flex flex-wrap gap-3 items-center">
+                            <span class="badge badge-default">Padrão</span>
+                            <span class="badge badge-sage">Latão</span>
+                            <span class="badge badge-outline">Contorno</span>
+                            <span class="badge badge-glass">Vidro</span>
+                            <span class="badge badge-success">Sucesso</span>
+                            <span class="badge badge-error">Erro</span>
+                            <span class="badge badge-warning">Alerta</span>
+                            <span class="badge badge-info">Info</span>
+                            <span class="badge badge-outline"><span class="w-1.5 h-1.5 bg-sageDark rounded-full live-pulse"></span>Live</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-6">Tooltips</h3>
+                        <div class="flex gap-8 items-center">
+                            <div class="tooltip-wrapper">
+                                <button class="btn-outline py-2 px-4 text-xs">Passe o mouse aqui</button>
+                                <div class="tooltip-box">Mensagem de ajuda · Fernando DS V3</div>
+                            </div>
+                            <div class="tooltip-wrapper">
+                                <iconify-icon icon="solar:info-circle-linear" class="text-2xl text-brandMuted cursor-pointer hover:text-sageDark transition-colors"></iconify-icon>
+                                <div class="tooltip-box">Informações detalhadas do fluxo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra components -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-8 bg-white/90">
+                <div>
+                    <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-4">Accordion</h3>
+                    <div class="border border-brandBorder rounded-lg px-4">
+                        <div class="accordion-item">
+                            <button class="accordion-trigger" onclick="toggleAccordion(this)">Qual o prazo de projeto?<iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+                            <div class="accordion-panel"><p class="text-xs text-brandMuted pb-4">Em média de 4 a 8 semanas, dependendo da complexidade.</p></div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-trigger" onclick="toggleAccordion(this)">Atendem fora do estado?<iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+                            <div class="accordion-panel"><p class="text-xs text-brandMuted pb-4">Sim, projetos remotos com visitas técnicas agendadas.</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-4">Progress &amp; Avatars</h3>
+                    <div class="mb-6">
+                        <div class="flex justify-between text-xs text-brandMuted mb-2 font-mono"><span>Obra em andamento</span><span>72%</span></div>
+                        <div class="progress-track"><div class="progress-fill" data-progress="72"></div></div>
+                    </div>
+                    <div class="avatar-stack">
+                        <div class="w-9 h-9 rounded-full bg-sage flex items-center justify-center text-[10px] font-bold text-brandInk">FR</div>
+                        <div class="w-9 h-9 rounded-full bg-warmBeige flex items-center justify-center text-[10px] font-bold text-white">AC</div>
+                        <div class="w-9 h-9 rounded-full bg-brandInk flex items-center justify-center text-[10px] font-bold text-white">+3</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-mono text-xs text-brandInk uppercase tracking-widest mb-4">Skeleton Loader</h3>
+                    <div class="flex flex-col gap-2">
+                        <div class="skeleton h-4 w-2/3"></div>
+                        <div class="skeleton h-4 w-full"></div>
+                        <div class="skeleton h-4 w-5/6"></div>
+                        <div class="skeleton h-24 w-full mt-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO 5 — ICONOGRAFIA
+        ========================================================= -->
+        <section id="iconography" class="relative z-10 border-b border-brandBorder bg-white/40 overflow-hidden">
+            <div class="orb orb-clay top-[10%] left-[-8%] w-[360px] h-[360px]" aria-hidden="true"></div>
+
+            <div class="px-8 py-10 bg-white/70 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 04</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Iconografia</h2>
+                <span class="ghost-word-sm">ICONS</span>
+            </div>
+
+            <div class="p-8 bg-white">
+                <p class="text-xs text-brandMuted mb-6 font-mono">Clique em qualquer ícone para copiar a tag HTML (Iconify — sets Solar &amp; MDI).</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-4" id="icon-grid">
+                    <!-- filled by markup below -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO 6 — ANIMAÇÕES
+        ========================================================= -->
+        <section id="animations" class="relative z-10 border-b border-brandBorder bg-white/40 overflow-hidden">
+            <div class="orb orb-gold bottom-[0%] right-[-8%] w-[400px] h-[400px]" aria-hidden="true"></div>
+
+            <div class="px-8 py-10 bg-white/70 border-b border-brandBorder relative overflow-hidden">
+                <span class="font-mono text-xs text-brandMuted tracking-widest uppercase block mb-1">Foundations / 05</span>
+                <h2 class="text-3xl font-bold tracking-tight text-brandInk">Movimento &amp; Animação</h2>
+                <span class="ghost-word-sm">MOVE</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-8 border-b border-brandBorder bg-white">
+                <div class="flex flex-col gap-2">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Suave / Padrão</span>
+                    <h4 class="font-mono text-sm font-bold text-brandInk">--ease-soft</h4>
+                    <p class="text-xs text-brandMuted">Hovers e transições de cor/estado, 0.25–0.3s.</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Reveals de Rolagem</span>
+                    <h4 class="font-mono text-sm font-bold text-brandInk">--ease-out</h4>
+                    <p class="text-xs text-brandMuted">Entradas de conteúdo ao rolar, amortecimento natural.</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-mono text-xs text-brandMuted tracking-wider uppercase">Bouncy Elástico</span>
+                    <h4 class="font-mono text-sm font-bold text-brandInk">--ease-elastic</h4>
+                    <p class="text-xs text-brandMuted">Modais, tooltips e toggles — retorno físico com rebote.</p>
+                </div>
+            </div>
+
+            <div class="p-8 bg-white/90">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="w-10 h-10 rounded-full bg-sageDark flex items-center justify-center text-white mb-4 hero-float-soft"><iconify-icon icon="solar:home-2-linear"></iconify-icon></div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.hero-float-soft</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Flutuação Y cíclica suave</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="w-10 h-10 rounded-full bg-warmBeige flex items-center justify-center text-white mb-4 spin-slow"><iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon></div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.spin-slow</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Rotação infinita de 12s</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="w-4 h-4 rounded-full bg-sageDark mb-6 live-pulse"></div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.live-pulse</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Pulsação de status ativo</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px] relative overflow-hidden">
+                        <div class="scan-line" style="animation-duration:3s;"></div>
+                        <iconify-icon icon="solar:layers-minimalistic-linear" class="text-brandMuted text-3xl mb-4"></iconify-icon>
+                        <span class="font-mono text-xs text-brandInk font-bold">.scan-line</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Efeito radar vertical</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px] overflow-hidden">
+                        <div class="btn-beam mb-2"><div class="btn-beam-border"></div><div class="btn-beam-inner text-[10px] py-2 px-4">Beam</div></div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.btn-beam</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Borda giratória + shimmer</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="morph-text-wrap font-serif italic font-semibold text-3xl text-sageDark mb-2" data-words="Forma|Luz|Textura|Estrutura" data-morph-time="1" data-cooldown="1.6"></div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.morph-text-wrap</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Morphing text (gooey blur)</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="w-14 h-14 rounded-xl flashlight-card border border-brandBorder mb-4 flex items-center justify-center demo-flashlight"><iconify-icon icon="solar:cursor-linear" class="text-brandMuted"></iconify-icon></div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.flashlight-card</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Brilho radial no cursor</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px] overflow-hidden">
+                        <p class="text-sm font-bold text-brandInk mb-2" data-split data-split-demo>Palavra por palavra.</p>
+                        <span class="font-mono text-xs text-brandInk font-bold">.word (split reveal)</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Stagger de entrada, à la Rejouice</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <a href="#" class="b-arrow mb-3"><span class="b-arrow-icons"><span class="icon icon-b">↗</span><span class="icon icon-a">↗</span></span><span class="content">Hover aqui</span></a>
+                        <span class="font-mono text-xs text-brandInk font-bold">.b-arrow</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Troca de seta em diagonal</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="w-10 h-10 rounded-full bg-brandInk flex items-center justify-center text-white mb-4"><iconify-icon icon="solar:widget-5-linear"></iconify-icon></div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.widget__wrapper drag</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Marquee arrastável com inércia (GSAP)</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <div class="w-10 h-10 rounded-lg mb-4 flex items-center justify-center text-white" style="background:var(--color-ink); clip-path: inset(20% round 6px);"><iconify-icon icon="solar:crop-linear"></iconify-icon></div>
+                        <span class="font-mono text-xs text-brandInk font-bold">.showcase-reveal</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Clip-path abrindo ao entrar na viewport</p>
+                    </div>
+                    <div class="border border-brandBorder bg-white p-6 rounded-xl text-center flex flex-col items-center justify-center min-h-[160px]">
+                        <button class="btn-primary text-[10px] py-2 px-4 mb-2 reveal-replay-btn" onclick="replayReveal(this)">Reveal <iconify-icon icon="solar:refresh-linear"></iconify-icon></button>
+                        <span class="font-mono text-xs text-brandInk font-bold">.reveal</span>
+                        <p class="text-[10px] text-brandMuted mt-1">Fade + blur ao entrar em viewport</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="relative bg-brandInk text-white pt-16 pb-8 overflow-hidden z-10 border-t border-brandBorder animated-gradient-bg-dark">
+            <div class="orb orb-gold top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] opacity-40" aria-hidden="true"></div>
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 relative z-10">
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 bg-sage rounded flex items-center justify-center text-xs font-bold text-brandInk">FR</span>
+                        <span class="font-bold tracking-tight text-lg">Fernando · V3</span>
+                    </div>
+                    <p class="text-xs text-white/50 leading-relaxed max-w-xs">Edição branca do design system de arquitetura residencial: monocromia translúcida, latão e madeira traduzidos em tokens vivos.</p>
+                    <a href="#hero" class="contact-cta text-white mt-2">
+                        <span class="contact-cta__stack"><span class="contact-cta__face contact-cta__face--default">Voltar ao topo</span><span class="contact-cta__face contact-cta__face--hover">Ver o hero</span></span>
+                        <span class="contact-cta__bar" style="background:rgba(255,255,255,.2)"></span>
+                    </a>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs text-sage font-bold tracking-wider uppercase mb-4">Superfícies</h4>
+                    <div class="flex flex-col gap-2 text-xs text-white/60">
+                        <a href="#typography" class="hover:text-white transition-colors">Tipografia</a>
+                        <a href="#colors" class="hover:text-white transition-colors">Paleta de Cores</a>
+                        <a href="#components" class="hover:text-white transition-colors">Componentes</a>
+                        <a href="#iconography" class="hover:text-white transition-colors">Iconografia</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs text-sage font-bold tracking-wider uppercase mb-4">Estúdio</h4>
+                    <div class="flex flex-col gap-2 text-xs text-white/60">
+                        <span class="cursor-default">Arquitetura Residencial</span>
+                        <span class="cursor-default">Projetos Comerciais</span>
+                        <span class="cursor-default">Design de Interiores</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs text-sage font-bold tracking-wider uppercase mb-4">Conecte-se</h4>
+                    <div class="flex gap-3">
+                        <button class="btn-icon" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"><iconify-icon icon="mdi:instagram"></iconify-icon></button>
+                        <button class="btn-icon" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"><iconify-icon icon="mdi:whatsapp"></iconify-icon></button>
+                        <button class="btn-icon" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"><iconify-icon icon="mdi:linkedin"></iconify-icon></button>
+                    </div>
+                </div>
+            </div>
+            <div class="max-w-6xl mx-auto px-6 border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-white/40 gap-4 relative z-10">
+                <span>© 2026 Fernando — Design System V3, Edição Branca. Todos os direitos reservados.</span>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacidade</a>
+                    <a href="#" class="hover:text-white transition-colors">Diretrizes de Marca</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         LÓGICA JAVASCRIPT UNIFICADA
+    ========================================================= -->
+    <script>
+        // ---------- Morphing Text Engine (vanilla port of @magicui/morphing-text) ----------
+        class MorphText {
+            constructor(el, words, opts = {}) {
+                this.el = el;
+                this.words = words;
+                this.morphTime = opts.morphTime || 1.2;
+                this.cooldownTime = opts.cooldownTime || 2.4;
+                this.textIndex = 0;
+                this.morph = 0;
+                this.cooldown = this.cooldownTime;
+                this.time = performance.now();
+
+                el.classList.add('morph-text-wrap');
+                el.innerHTML = '<span class="morph-a"></span><span class="morph-b"></span>';
+                this.elA = el.querySelector('.morph-a');
+                this.elB = el.querySelector('.morph-b');
+
+                this.elA.style.position = 'static';
+                this.elA.textContent = words[0];
+                const naturalHeight = this.elA.getBoundingClientRect().height;
+
+                let maxW = 0;
+                words.forEach((w) => {
+                    this.elA.textContent = w;
+                    maxW = Math.max(maxW, this.elA.getBoundingClientRect().width);
+                });
+                el.style.height = Math.ceil(naturalHeight) + 'px';
+                el.style.width = Math.ceil(maxW) + 'px';
+
+                this.elA.style.position = 'absolute';
+                this.elA.style.left = '0';
+                this.elA.style.top = '0';
+                this.elA.textContent = words[0];
+                this.elB.textContent = words[1 % words.length];
+
+                requestAnimationFrame(this.animate.bind(this));
+            }
+            setStyles(fraction) {
+                this.elB.style.filter = `blur(${Math.min(4 / fraction - 4, 18)}px)`;
+                this.elB.style.opacity = `${Math.pow(fraction, 0.4) * 100}%`;
+                const inv = 1 - fraction;
+                this.elA.style.filter = `blur(${Math.min(4 / inv - 4, 18)}px)`;
+                this.elA.style.opacity = `${Math.pow(inv, 0.4) * 100}%`;
+                this.elA.textContent = this.words[this.textIndex % this.words.length];
+                this.elB.textContent = this.words[(this.textIndex + 1) % this.words.length];
+            }
+            doMorph() {
+                this.morph -= this.cooldown;
+                this.cooldown = 0;
+                let fraction = this.morph / this.morphTime;
+                if (fraction > 1) { this.cooldown = this.cooldownTime; fraction = 1; }
+                this.setStyles(fraction);
+                if (fraction === 1) this.textIndex++;
+            }
+            doCooldown() {
+                this.morph = 0;
+                this.elB.style.filter = 'none'; this.elB.style.opacity = '100%';
+                this.elA.style.filter = 'none'; this.elA.style.opacity = '0%';
+            }
+            animate(now) {
+                requestAnimationFrame(this.animate.bind(this));
+                const dt = (now - this.time) / 1000;
+                this.time = now;
+                this.cooldown -= dt;
+                if (this.cooldown <= 0) this.doMorph(); else this.doCooldown();
+            }
+        }
+
+        // ---------- Word-split reveal (inspirado no preloader/tagline da Rejouice) ----------
+        function wrapWords(el) {
+            const text = el.textContent.trim();
+            el.textContent = '';
+            const parts = text.split(/\s+/);
+            parts.forEach((w, i) => {
+                const word = document.createElement('span');
+                word.className = 'word';
+                word.style.transitionDelay = (i * 0.045) + 's';
+                const inner = document.createElement('span');
+                inner.textContent = w;
+                word.appendChild(inner);
+                el.appendChild(word);
+                if (i < parts.length - 1) el.appendChild(document.createTextNode(' '));
+            });
+            return el;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Sticky nav style on scroll
+            const siteNav = document.getElementById('site-nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    siteNav.style.backdropFilter = 'blur(16px)';
+                    siteNav.style.webkitBackdropFilter = 'blur(16px)';
+                    siteNav.style.background = 'rgba(255, 255, 255, 0.82)';
+                    siteNav.style.padding = '0.35rem 0';
+                } else {
+                    siteNav.style.backdropFilter = 'none';
+                    siteNav.style.webkitBackdropFilter = 'none';
+                    siteNav.style.background = '#FFFFFF';
+                    siteNav.style.padding = '0';
+                }
+            }, { passive: true });
+
+            // 2. Scroll reveals
+            const revealItems = document.querySelectorAll('.reveal, .reveal-left, .reveal-scale');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+            revealItems.forEach(item => revealObserver.observe(item));
+
+            // 3. Flashlight mouse tracking
+            document.querySelectorAll('.flashlight-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                });
+            });
+
+            // 4. Typography sandbox
+            const selectFont = document.getElementById('select-font');
+            const slideSize = document.getElementById('slide-size');
+            const slideWeight = document.getElementById('slide-weight');
+            const slideHeight = document.getElementById('slide-height');
+            const slideSpacing = document.getElementById('slide-spacing');
+            const valSize = document.getElementById('val-size');
+            const valWeight = document.getElementById('val-weight');
+            const valHeight = document.getElementById('val-height');
+            const valSpacing = document.getElementById('val-spacing');
+            const sandboxOutput = document.getElementById('sandbox-output');
+
+            function updateSandbox() {
+                valSize.textContent = `${slideSize.value}px`;
+                valWeight.textContent = slideWeight.value;
+                valHeight.textContent = slideHeight.value;
+                valSpacing.textContent = `${slideSpacing.value}em`;
+                sandboxOutput.style.fontFamily = `"${selectFont.value}", sans-serif`;
+                sandboxOutput.style.fontSize = `${slideSize.value}px`;
+                sandboxOutput.style.fontWeight = slideWeight.value;
+                sandboxOutput.style.lineHeight = slideHeight.value;
+                sandboxOutput.style.letterSpacing = `${slideSpacing.value}em`;
+            }
+            [selectFont, slideSize, slideWeight, slideHeight, slideSpacing].forEach(el => el.addEventListener('input', updateSandbox));
+            sandboxOutput.setAttribute('contenteditable', 'true');
+
+            // 5. Toast + copy helpers
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            let toastTimer;
+            function showToast(msg) {
+                toastText.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+            }
+            window.copyColor = (hex) => {
+                navigator.clipboard.writeText(hex).then(() => showToast(`Cor ${hex} copiada!`)).catch(() => showToast('Não foi possível copiar.'));
+            };
+            window.copyIcon = (iconName) => {
+                const tag = `<iconify-icon icon="${iconName}"></iconify-icon>`;
+                navigator.clipboard.writeText(tag).then(() => showToast('Ícone copiado!')).catch(() => showToast('Não foi possível copiar.'));
+            };
+
+            // 6. Modals
+            window.openModal = (id) => document.getElementById(id).classList.add('open');
+            window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+            window.closeModalOnOverlay = (e, id) => { if (e.target.id === id) closeModal(id); };
+
+            // 7. Accordion
+            window.toggleAccordion = (btn) => {
+                const item = btn.closest('.accordion-item');
+                const panel = item.querySelector('.accordion-panel');
+                const isOpen = item.classList.contains('open');
+                item.parentElement.querySelectorAll('.accordion-item').forEach(i => {
+                    i.classList.remove('open');
+                    i.querySelector('.accordion-panel').style.maxHeight = null;
+                });
+                if (!isOpen) {
+                    item.classList.add('open');
+                    panel.style.maxHeight = panel.scrollHeight + 'px';
+                }
+            };
+
+            // 8. Progress bars animate on reveal
+            const progressObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const fill = entry.target;
+                        fill.style.width = fill.dataset.progress + '%';
+                        progressObserver.unobserve(fill);
+                    }
+                });
+            }, { threshold: 0.4 });
+            document.querySelectorAll('.progress-fill').forEach(f => progressObserver.observe(f));
+
+            // 9. Count-up stats
+            const countObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count, 10);
+                    const duration = 1400;
+                    const start = performance.now();
+                    function tick(now) {
+                        const p = Math.min((now - start) / duration, 1);
+                        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                        if (p < 1) requestAnimationFrame(tick); else el.textContent = target;
+                    }
+                    requestAnimationFrame(tick);
+                    countObserver.unobserve(el);
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+            // 10. Morphing text init
+            document.querySelectorAll('[data-words]').forEach(el => {
+                const words = el.dataset.words.split('|');
+                new MorphText(el, words, {
+                    morphTime: parseFloat(el.dataset.morphTime) || 1.2,
+                    cooldownTime: parseFloat(el.dataset.cooldown) || 2.4
+                });
+            });
+
+            // 11. Cursor glow + cursor ring (desktop only)
+            if (window.matchMedia('(pointer: fine)').matches) {
+                const glow = document.getElementById('cursor-glow');
+                const ring = document.getElementById('cursor-ring');
+                const ringLabel = document.getElementById('cursor-ring-label');
+                let gx = window.innerWidth / 2, gy = window.innerHeight / 2, tx = gx, ty = gy;
+                window.addEventListener('mousemove', (e) => {
+                    tx = e.clientX; ty = e.clientY;
+                    glow.classList.add('visible');
+                    ring.classList.add('visible');
+                });
+                function loop() {
+                    gx += (tx - gx) * 0.08;
+                    gy += (ty - gy) * 0.08;
+                    glow.style.transform = `translate(${gx}px, ${gy}px) translate(-50%, -50%)`;
+                    ring.style.transform = `translate(${tx}px, ${ty}px) translate(-50%, -50%)` + (ring.classList.contains('active') ? ' scale(2.1)' : ' scale(1)');
+                    requestAnimationFrame(loop);
+                }
+                requestAnimationFrame(loop);
+
+                document.querySelectorAll('[data-cursor]').forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        ring.classList.add('active');
+                        ringLabel.textContent = el.dataset.cursor;
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        ring.classList.remove('active');
+                        ringLabel.textContent = '';
+                    });
+                });
+            }
+
+            // 12. Magnetic buttons
+            document.querySelectorAll('.btn-magnetic').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const relX = e.clientX - rect.left - rect.width / 2;
+                    const relY = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${relX * 0.25}px, ${relY * 0.35}px)`;
+                });
+                btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
+            });
+
+            // 13. Tilt card (3D mouse-follow) on hero image
+            const tiltCard = document.getElementById('hero-tilt-card');
+            if (tiltCard) {
+                tiltCard.addEventListener('mousemove', (e) => {
+                    const rect = tiltCard.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width - 0.5;
+                    const py = (e.clientY - rect.top) / rect.height - 0.5;
+                    tiltCard.style.transform = `perspective(900px) rotateX(${py * -8}deg) rotateY(${px * 10}deg) translateZ(6px)`;
+                });
+                tiltCard.addEventListener('mouseleave', () => { tiltCard.style.transform = 'perspective(900px) rotateX(0) rotateY(0)'; });
+                tiltCard.classList.add('tilt-card');
+            }
+
+            // 14. Ghost lettering parallax (mousemove tilt do lettering de assinatura)
+            const ghostMain = document.getElementById('ghost-main');
+            const ghostSub = document.getElementById('ghost-sub');
+            const heroSection = document.getElementById('hero');
+            if (ghostMain && heroSection) {
+                heroSection.addEventListener('mousemove', (e) => {
+                    const rect = heroSection.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width - 0.5;
+                    const py = (e.clientY - rect.top) / rect.height - 0.5;
+                    ghostMain.style.transform = `translate(calc(-50% + ${px * 14}px), calc(-50% + ${py * 14}px))`;
+                    if (ghostSub) ghostSub.style.transform = `translate(calc(-50% + ${px * -22}px), calc(-50% + ${py * -10}px)) rotate(-4deg)`;
+                });
+            }
+
+            // 15. Reveal replay demo button
+            window.replayReveal = (btn) => {
+                const target = btn.closest('.border').querySelector('.reveal, .reveal-scale');
+                if (!target) return;
+                btn.classList.remove('active');
+                target.classList.remove('active');
+                void target.offsetWidth;
+                requestAnimationFrame(() => target.classList.add('active'));
+            };
+
+            // 16. Icon grid (build + click-to-copy)
+            const icons = [
+                ['solar:ruler-cross-pen-linear', 'ruler'],
+                ['solar:home-2-linear', 'home'],
+                ['solar:buildings-2-linear', 'buildings'],
+                ['solar:layers-minimalistic-linear', 'layers'],
+                ['solar:atom-linear', 'atom'],
+                ['solar:magic-stick-3-linear', 'magic-stick'],
+                ['solar:leaf-linear', 'leaf'],
+                ['solar:calendar-linear', 'calendar'],
+                ['solar:map-point-linear', 'map-point'],
+                ['solar:star-bold', 'star-bold'],
+                ['solar:shield-check-linear', 'shield'],
+                ['solar:sun-linear', 'sun'],
+                ['solar:moon-linear', 'moon'],
+                ['solar:widget-5-linear', 'widget'],
+                ['solar:crop-linear', 'crop'],
+                ['solar:cursor-linear', 'cursor'],
+                ['solar:arrow-right-linear', 'arrow-r'],
+                ['solar:arrow-right-up-linear', 'arrow-rup'],
+                ['solar:window-frame-linear', 'window'],
+                ['mdi:instagram', 'instagram'],
+                ['mdi:facebook', 'facebook'],
+                ['mdi:linkedin', 'linkedin'],
+                ['mdi:whatsapp', 'whatsapp'],
+            ];
+            const grid = document.getElementById('icon-grid');
+            icons.forEach(([icon, label]) => {
+                const cell = document.createElement('div');
+                cell.className = 'border border-brandBorder rounded-xl p-4 flex flex-col items-center gap-2 hover:border-sageDark hover:-translate-y-1 transition-all cursor-pointer bg-white group';
+                cell.innerHTML = `<iconify-icon icon="${icon}" class="text-2xl text-brandInk group-hover:scale-125 transition-transform text-sageDark"></iconify-icon><span class="font-mono text-[9px] text-brandMuted">${label}</span>`;
+                cell.addEventListener('click', () => copyIcon(icon));
+                grid.appendChild(cell);
+            });
+
+            // 17. Word-split reveal — wrap + trigger
+            document.querySelectorAll('[data-split]').forEach(el => wrapWords(el));
+            const heroTagline = document.getElementById('hero-tagline');
+            if (heroTagline) {
+                setTimeout(() => heroTagline.querySelectorAll('.word').forEach(w => w.classList.add('in')), 750);
+            }
+            const splitObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.word').forEach(w => w.classList.add('in'));
+                        splitObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+            document.querySelectorAll('[data-split]').forEach(el => { if (el !== heroTagline) splitObserver.observe(el); });
+
+            // 18. Showcase full-bleed clip-path reveal
+            const showcase = document.getElementById('showcase-reveal');
+            if (showcase) {
+                const showcaseObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in');
+                            showcaseObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.25 });
+                showcaseObserver.observe(showcase);
+            }
+
+            // 19. Widget marquee — draggable com inércia (GSAP Draggable + InertiaPlugin, mesma stack da Rejouice)
+            if (window.gsap && window.Draggable) {
+                try {
+                    gsap.registerPlugin(Draggable, InertiaPlugin);
+                    Draggable.create('#widget-marquee', {
+                        type: 'x',
+                        inertia: true,
+                        edgeResistance: 0.85,
+                        bounds: { minX: -900, maxX: 0 },
+                    });
+                } catch (err) { /* falha silenciosa: marquee permanece com scroll nativo */ }
+            }
+        });
+    </script>
+</body>
+</html>
